@@ -17,3 +17,6 @@ tags = ["tui"]
 generate_ada = false
 generate_gpr = true
 generate_c = false
+
+[[depends-on]]
+a0b_base = "*"
