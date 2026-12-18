@@ -12,6 +12,7 @@ is
 
    type Key_Kind is
      (Key_Escape,
+      Key_Tab,
       Key_Up,
       Key_Down,
       Key_Right,
@@ -22,8 +23,7 @@ is
       Key_F1,
       Key_F2,
       Key_F3,
-      Key_F4,
-      Key_Backtab);
+      Key_F4);
 
    type Modifier_Kind is (Shift, Alt, Control, Meta);
 

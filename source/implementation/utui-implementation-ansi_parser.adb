@@ -269,10 +269,13 @@ package body uTUI.Implementation.ANSI_Parser is
             if Repeat_Count /= 0 then
                --  XXX Event repeating is not implemented yet
 
+               --  `Backtab` key is represented as `Shift` + `Tab`.
+
                Self.Event :=
                  (Kind      => uTUI.Events.Key,
-                  Modifiers => Modifiers,
-                  Key       => uTUI.Events.Key_Backtab);
+                  Modifiers =>
+                    (Modifiers with delta uTUI.Events.Shift => True),
+                  Key       => uTUI.Events.Key_Tab);
             end if;
 
          when others =>
@@ -713,7 +716,16 @@ package body uTUI.Implementation.ANSI_Parser is
    begin
       if Token.Has_Code then
          case Token.Code is
-            when 16#00# .. 16#17# =>
+            when 16#00# .. 16#08# =>
+               raise Program_Error;
+
+            when 16#09# =>  --  CHARACTER TABULATION
+               Self.Event :=
+                 (Kind      => uTUI.Events.Key,
+                  Key       => uTUI.Events.Key_Tab,
+                  Modifiers => [others => <>]);
+
+            when 16#0A# .. 16#17# =>
                raise Program_Error;
 
             when 16#18# =>  --  CANCEL
