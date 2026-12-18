@@ -47,12 +47,9 @@ void terminal_initialize(void) {
 
     struct termios termios_new = termios_original;
 
-    termios_new.c_iflag &=
-      ~(ICRNL | INLCR | IGNCR | IXON | IXANY | ISTRIP | IGNBRK | BRKINT | PARMRK);
-    termios_new.c_lflag &=
-      ~(ICANON | ECHO | ECHOE | ECHOK | ECHONL | ISIG | IEXTEN);
-    termios_new.c_cflag &= ~(CSIZE | PARENB);
-    termios_new.c_cflag |= CS8;
+    //  Reset terminal discipline to raw mode. Note, both input and output
+    //  streams will be affected.
+    cfmakeraw(&termios_new);
     termios_new.c_cc[VMIN]  = 0;
     termios_new.c_cc[VTIME] = 0;
 
