@@ -10,7 +10,25 @@ is
 
    type Event_Kind is (None, Char, Key);
 
-   type Key_Kind is (Escape);
+   type Key_Kind is
+     (Key_Escape,
+      Key_Up,
+      Key_Down,
+      Key_Right,
+      Key_Left,
+      Key_Center,
+      Key_End,
+      Key_Home,
+      Key_F1,
+      Key_F2,
+      Key_F3,
+      Key_F4,
+      Key_Backtab);
+
+   type Modifier_Kind is (Shift, Alt, Control, Meta);
+
+   type Modifier_Set is array (Modifier_Kind) of Boolean
+     with Component_Size => 1, Size => 4, Default_Component_Value => False;
 
    type Event (Kind : Event_Kind := None) is record
       case Kind is
@@ -18,7 +36,7 @@ is
             null;
 
          when Char | Key =>
-            Alt  : Boolean;
+            Modifiers : Modifier_Set;
 
             case Kind is
                when Char =>
