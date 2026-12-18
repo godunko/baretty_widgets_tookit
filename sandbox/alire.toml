@@ -15,6 +15,9 @@ generate_ada = false
 generate_gpr = true
 generate_c = false
 
+[build-profiles]
+"*" = "development"
+
 [[depends-on]]
 gnat_native = "*"
 utui_core = "*"
