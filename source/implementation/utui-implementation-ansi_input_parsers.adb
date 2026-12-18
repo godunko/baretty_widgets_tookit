@@ -6,7 +6,7 @@
 
 pragma Ada_2022;
 
-package body uTUI.Implementation.ANSI_Parser is
+package body uTUI.Implementation.ANSI_Input_Parsers is
 
    procedure Process_Initial
      (Self  : in out ANSI_Input_Parser;
@@ -936,4 +936,4 @@ package body uTUI.Implementation.ANSI_Parser is
       end if;
    end Process_UTF8_Continuation;
 
-end uTUI.Implementation.ANSI_Parser;
+end uTUI.Implementation.ANSI_Input_Parsers;

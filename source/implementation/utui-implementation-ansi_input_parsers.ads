@@ -20,7 +20,7 @@ pragma Restrictions (No_Elaboration_Code);
 with uTUI.Events;
 with uTUI.Terminal;
 
-package uTUI.Implementation.ANSI_Parser
+package uTUI.Implementation.ANSI_Input_Parsers
   with Preelaborate
 is
 
@@ -101,4 +101,4 @@ private
       Event : uTUI.Events.Event := (Kind => uTUI.Events.None);
    end record;
 
-end uTUI.Implementation.ANSI_Parser;
+end uTUI.Implementation.ANSI_Input_Parsers;
