@@ -32,6 +32,10 @@ package body uTUI.Implementation.ANSI_Input_Parsers is
      (Self  : in out ANSI_Input_Parser;
       Token : uTUI.Terminal.Input_Token);
 
+   procedure Process_CSI_Ignore
+     (Self  : in out ANSI_Input_Parser;
+      Token : uTUI.Terminal.Input_Token);
+
    procedure Process_CSI_Parameter_Digit
      (Self : in out ANSI_Input_Parser;
       Code : uTUI.Code_Unit)
@@ -332,6 +336,9 @@ package body uTUI.Implementation.ANSI_Input_Parsers is
 
          when Parameters =>
             Process_CSI_Parameters (Self, Token);
+
+         when Ignore =>
+            Process_CSI_Ignore (Self, Token);
       end case;
    end Process_CSI;
 
@@ -346,6 +353,54 @@ package body uTUI.Implementation.ANSI_Input_Parsers is
       Self.State.Final := Code;
       Decode_CSI (Self);
    end Process_CSI_Final;
+
+   ------------------------
+   -- Process_CSI_Ignore --
+   ------------------------
+
+   procedure Process_CSI_Ignore
+     (Self  : in out ANSI_Input_Parser;
+      Token : uTUI.Terminal.Input_Token) is
+   begin
+      if Token.Has_Code then
+         case Token.Code is
+            when 16#00# .. 16#17# =>
+               raise Program_Error;
+
+            when 16#18# =>  --  CANCEL
+               raise Program_Error;
+
+            when 16#19# =>
+               raise Program_Error;
+
+            when 16#1A# =>  --  SUBSTITUTE
+               raise Program_Error;
+
+            when 16#1B# =>  --  ESCAPE
+               raise Program_Error;
+
+            when 16#1C# .. 16#1F# =>
+               raise Program_Error;
+
+            when 16#20# .. 16#2F# =>  --  Intermediate byte in CSI sequences
+               null;
+
+            when 16#30# .. 16#3F# =>
+               null;
+
+            when 16#40# .. 16#7E# =>  --  Final byte in CSI sequences
+               --  Reset the CSI state to discard the sequence.
+
+               Self.State := (Kind => Initial);
+
+            when 16#7F# =>  --  DELETE
+               raise Program_Error;
+
+            when 16#80# .. 16#FF# =>
+               null;
+         end case;
+      end if;
+   end Process_CSI_Ignore;
 
    -------------------------
    -- Process_CSI_Initial --
@@ -474,7 +529,15 @@ package body uTUI.Implementation.ANSI_Input_Parsers is
                raise Program_Error;
 
             when 16#3B# =>
-               Self.State.Last_Parameter := @ + 1;
+               if Self.State.Last_Parameter < Self.State.Parameters'Last then
+                  Self.State.Last_Parameter := @ + 1;
+
+               else
+                  --  Maximum number of CSI parameters reached, ignore whole
+                  --  sequence
+
+                  Self.State.State := Ignore;
+               end if;
 
             when 16#3C# .. 16#3F# =>
                raise Program_Error;

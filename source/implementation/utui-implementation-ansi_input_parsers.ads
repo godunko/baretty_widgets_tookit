@@ -44,7 +44,7 @@ private
       CSI,
       UTF8_Continuation);
 
-   type CSI_State_Kind is (Initial, Parameters);
+   type CSI_State_Kind is (Initial, Parameters, Ignore);
 
    type CSI_Parameter (Default : Boolean := True) is record
       case Default is
