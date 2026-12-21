@@ -12,6 +12,15 @@ package body uTUI.Cell_Buffers is
      (Self     : Static_Cell_Buffer;
       Position : uTUI.Points.Point) return Natural_32;
 
+   -----------
+   -- Clear --
+   -----------
+
+   procedure Clear (Self : in out Static_Cell_Buffer) is
+   begin
+      Self.Cells := (others => <>);
+   end Clear;
+
    ---------
    -- Get --
    ---------
@@ -108,8 +117,6 @@ package body uTUI.Cell_Buffers is
       Self.Bounds.Right := Self.Bounds.Left + To;
       Self.Bounds.Bottom :=
         Self.Bounds.Top + Row_Extent (Self.Capacity / Self.Stride);
-
-      Self.Cells := (others => (Code => 16#20#, Style => <>, others => <>));
    end Set_Width;
 
 end uTUI.Cell_Buffers;

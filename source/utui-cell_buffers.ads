@@ -14,10 +14,12 @@ package uTUI.Cell_Buffers
   with Pure  --, No_Elaboration_Code_All
 is
 
+   SPACE : constant uTUI.Code_Point := 16#20#;
+
    type Cell is record
       Style          : uTUI.Styles.Cell_Style;
-      Code           : uTUI.Code_Point;
-      Reserved_45_47 : A0B.Types.Reserved_3;
+      Code           : uTUI.Code_Point      := SPACE;
+      Reserved_45_47 : A0B.Types.Reserved_3 := A0B.Types.Zero;
    end record with Size => 48;
 
    for Cell use record
@@ -49,6 +51,8 @@ is
      (Self     : in out Static_Cell_Buffer;
       Position : uTUI.Points.Point;
       Value    : Cell);
+
+   procedure Clear (Self : in out Static_Cell_Buffer);
 
 private
 
