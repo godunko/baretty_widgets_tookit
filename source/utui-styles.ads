@@ -49,7 +49,7 @@ is
 
    subtype Blink_Value is Blink_Optional range Steady .. Rapidly;
 
-   type Theme_Style is record
+   type Style is record
       Bold           : Boolean_Optional     := Inherited;
       Dim            : Boolean_Optional     := Inherited;
       Italic         : Boolean_Optional     := Inherited;
@@ -63,7 +63,7 @@ is
       Reserved_26_31 : A0B.Types.Reserved_6 := A0B.Types.Zero;
    end record with Size => 32;
 
-   for Theme_Style use record
+   for Style use record
       Bold           at 0 range 0 .. 1;
       Dim            at 0 range 2 .. 3;
       Italic         at 0 range 4 .. 5;
