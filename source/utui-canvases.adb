@@ -75,12 +75,19 @@ package body uTUI.Canvases is
       Area  : uTUI.Rectangles.Rectangle;
       Style : uTUI.Styles.Style)
    is
+      Clipped  : constant uTUI.Rectangles.Rectangle :=
+        uTUI.Rectangles.Intersection
+          (Area, uTUI.Cell_Buffers.Get_Bounds (Self.Buffer.all));
       Position : uTUI.Points.Point;
       Cell     : uTUI.Cell_Buffers.Cell;
 
    begin
-      for Row in Area.Top .. Area.Bottom - 1 loop
-         for Column in Area.Left .. Area.Right - 1 loop
+      if uTUI.Rectangles.Is_Empty (Clipped) then
+         return;
+      end if;
+
+      for Row in Clipped.Top .. Clipped.Bottom - 1 loop
+         for Column in Clipped.Left .. Clipped.Right - 1 loop
             Position := (Row, Column);
             Cell     := uTUI.Cell_Buffers.Get (Self.Buffer.all, Position);
             Blend (Cell, Style);
