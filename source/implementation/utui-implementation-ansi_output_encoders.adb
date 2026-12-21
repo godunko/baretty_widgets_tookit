@@ -148,8 +148,8 @@ package body uTUI.Implementation.ANSI_Output_Encoders is
       Encoded : out uTUI.Code_Unit_Array;
       Last    : out Natural_32)
    is
-      Bounds : uTUI.Rectangles.Rectangle :=
-        uTUI.Cell_Buffers.Get_Bounds (Cells);
+      Bounds : constant uTUI.Rectangles.Rectangle :=
+        uTUI.Cell_Buffers.Durty_Bounds (Cells);
       Origin : constant uTUI.Points.Point :=
         uTUI.Cell_Buffers.Get_Origin (Cells);
       Style  : uTUI.Styles.Cell_Style :=
@@ -166,7 +166,8 @@ package body uTUI.Implementation.ANSI_Output_Encoders is
 
          for Column in Bounds.Left .. Bounds.Right - 1 loop
             Cell := uTUI.Cell_Buffers.Get (Cells, (Row, Column));
-            uTUI.Styles.ANSI.Encode (Cell.Style, Encoded, Last);
+            uTUI.Styles.ANSI.Encode (Style, Cell.Style, Encoded, Last);
+            Style := Cell.Style;
             Encode (Cell.Code, Encoded, Last);
          end loop;
       end loop;

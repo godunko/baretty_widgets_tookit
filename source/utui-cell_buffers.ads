@@ -19,18 +19,21 @@ is
    type Cell is record
       Style          : uTUI.Styles.Cell_Style;
       Code           : uTUI.Code_Point      := SPACE;
-      Reserved_45_47 : A0B.Types.Reserved_3 := A0B.Types.Zero;
+      Durty          : Boolean              := False;
+      Reserved_46_47 : A0B.Types.Reserved_2 := A0B.Types.Zero;
    end record with Size => 48;
 
    for Cell use record
       Style          at 0 range 0 .. 23;
       Code           at 0 range 24 .. 44;
-      Reserved_45_47 at 0 range 45 .. 47;
+      Durty          at 0 range 45 .. 45;
+      Reserved_46_47 at 0 range 46 .. 47;
    end record;
 
-   type Cell_Array is array (Positive_32 range <>) of Cell;
-
-   type Static_Cell_Buffer (Capacity : Positive_32) is tagged private;
+   type Static_Cell_Buffer
+     (Cells_Capacity   : Positive_32;
+      Rows_Capacity    : Row_Extent;
+      Columns_Capacity : Column_Extent) is tagged private;
 
    function Get_Bounds
      (Self : Static_Cell_Buffer) return uTUI.Rectangles.Rectangle;
@@ -54,15 +57,29 @@ is
 
    procedure Clear (Self : in out Static_Cell_Buffer);
 
+   function Durty_Bounds
+     (Self : Static_Cell_Buffer) return uTUI.Rectangles.Rectangle;
+
 private
 
-   type Static_Cell_Buffer (Capacity : Positive_32) is tagged record
-      Cells  : Cell_Array (1 .. Capacity);
-      Bounds : uTUI.Rectangles.Rectangle;
-      Stride : Natural_32;
-      --  Origin       : uTUI.Points.Point;
-      --  Width        : Column_Extent;
-      --  Height       : Row_Extent;
+   type Cell_Array is array (Natural_32 range <>) of Cell;
+
+   type Row_Durty_Arrays is array (Row_Extent range <>) of Boolean
+     with Component_Size => 1, Default_Component_Value => False;
+
+   type Column_Durty_Arrays is array (Column_Extent range <>) of Boolean
+     with Component_Size => 1, Default_Component_Value => False;
+
+   type Static_Cell_Buffer
+     (Cells_Capacity   : Positive_32;
+      Rows_Capacity    : Row_Extent;
+      Columns_Capacity : Column_Extent)
+   is tagged record
+      Bounds        : uTUI.Rectangles.Rectangle;
+      Stride        : Natural_32;
+      Cells         : Cell_Array (0 .. Cells_Capacity);
+      Durty_Rows    : Row_Durty_Arrays (0 .. Rows_Capacity);
+      Durty_Columns : Column_Durty_Arrays (0 .. Columns_Capacity);
    end record;
 
 end uTUI.Cell_Buffers;

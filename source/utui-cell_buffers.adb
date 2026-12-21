@@ -12,13 +12,55 @@ package body uTUI.Cell_Buffers is
      (Self     : Static_Cell_Buffer;
       Position : uTUI.Points.Point) return Natural_32;
 
+   ------------------
+   -- Durty_Bounds --
+   ------------------
+
+   function Durty_Bounds
+     (Self : Static_Cell_Buffer) return uTUI.Rectangles.Rectangle
+   is
+      Found_Row    : Boolean := False;
+      Found_Column : Boolean := False;
+
+   begin
+      return Result : uTUI.Rectangles.Rectangle := (0, 0, 0, 0) do
+         for Row in Self.Durty_Rows'Range loop
+            if Self.Durty_Rows (Row) then
+               if not Found_Row then
+                  Result.Top := Self.Bounds.Top + Row;
+                  Found_Row := True;
+               end if;
+
+               Result.Bottom := Self.Bounds.Top + Row + 1;
+            end if;
+         end loop;
+
+         for Column in Self.Durty_Columns'Range loop
+            if Self.Durty_Columns (Column) then
+               if not Found_Column then
+                  Result.Left := Self.Bounds.Left + Column;
+                  Found_Column := True;
+               end if;
+
+               Result.Right := Self.Bounds.Left + Column + 1;
+            end if;
+         end loop;
+
+         if not Found_Row or not Found_Column then
+            Result := (0, 0, 0, 0);
+         end if;
+      end return;
+   end Durty_Bounds;
+
    -----------
    -- Clear --
    -----------
 
    procedure Clear (Self : in out Static_Cell_Buffer) is
    begin
-      Self.Cells := (others => <>);
+      Self.Cells         := (others => <>);
+      Self.Durty_Rows    := (others => False);
+      Self.Durty_Columns := (others => False);
    end Clear;
 
    ---------
@@ -69,8 +111,29 @@ package body uTUI.Cell_Buffers is
       V : constant uTUI.Vectors.Vector := Position - Get_Origin (Self);
 
    begin
-      return Integer_32 (V.Rows) * Self.Stride + Integer_32 (V.Columns) + 1;
+      return Integer_32 (V.Rows) * Self.Stride + Integer_32 (V.Columns);
    end Index;
+
+   -------------
+   -- Indices --
+   -------------
+
+   procedure Indices
+     (Self     : Static_Cell_Buffer;
+      Position : uTUI.Points.Point;
+      Cell     : out Natural_32;
+      Row      : out Row_Extent;
+      Column   : out Column_Extent)
+   is
+      use type uTUI.Points.Point;
+
+      V : constant uTUI.Vectors.Vector := Position - Get_Origin (Self);
+
+   begin
+      Row    := V.Rows;
+      Column := V.Columns;
+      Cell   := Integer_32 (V.Rows) * Self.Stride + Integer_32 (V.Columns);
+   end Indices;
 
    ---------
    -- Set --
@@ -79,10 +142,18 @@ package body uTUI.Cell_Buffers is
    procedure Set
      (Self     : in out Static_Cell_Buffer;
       Position : uTUI.Points.Point;
-      Value    : Cell) is
+      Value    : Cell)
+   is
+      Cell   : Natural_32;
+      Row    : Row_Extent;
+      Column : Column_Extent;
+
    begin
       if uTUI.Rectangles.Contains (Self.Bounds, Position) then
-         Self.Cells (Index (Self, Position)) := Value;
+         Indices (Self, Position, Cell, Row, Column);
+         Self.Cells (Cell)           := Value;
+         Self.Durty_Rows (Row)       := True;
+         Self.Durty_Columns (Column) := True;
 
       else
          raise Program_Error;
@@ -116,7 +187,7 @@ package body uTUI.Cell_Buffers is
       Self.Stride := Natural_32 (To);
       Self.Bounds.Right := Self.Bounds.Left + To;
       Self.Bounds.Bottom :=
-        Self.Bounds.Top + Row_Extent (Self.Capacity / Self.Stride);
+        Self.Bounds.Top + Row_Extent (Self.Cells_Capacity / Self.Stride);
    end Set_Width;
 
 end uTUI.Cell_Buffers;
