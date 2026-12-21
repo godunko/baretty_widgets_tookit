@@ -135,6 +135,33 @@ package body uTUI.Cell_Buffers is
       Cell   := Integer_32 (V.Rows) * Self.Stride + Integer_32 (V.Columns);
    end Indices;
 
+   ------------------
+   -- Query_Extent --
+   ------------------
+
+   procedure Query_Extent
+     (Self          : Static_Cell_Buffer;
+      Desired_Width : Column_Extent;
+      Rows          : out Row_Extent;
+      Columns       : out Column_Extent) is
+   begin
+      if Desired_Width = 0 then
+         Rows    := 0;
+         Columns := 0;
+
+      else
+         Columns :=
+           Column_Extent'Min
+             (Desired_Width,
+              Column_Extent'Min
+                (Self.Columns_Capacity, Column_Extent (Self.Cells_Capacity)));
+         Rows :=
+           Row_Extent'Min
+             (Self.Rows_Capacity,
+              Row_Extent (Self.Cells_Capacity / Integer_32 (Columns)));
+      end if;
+   end Query_Extent;
+
    ---------
    -- Set --
    ---------

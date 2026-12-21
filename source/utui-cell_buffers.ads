@@ -60,6 +60,12 @@ is
    function Durty_Bounds
      (Self : Static_Cell_Buffer) return uTUI.Rectangles.Rectangle;
 
+   procedure Query_Extent
+     (Self          : Static_Cell_Buffer;
+      Desired_Width : Column_Extent;
+      Rows          : out Row_Extent;
+      Columns       : out Column_Extent);
+
 private
 
    type Cell_Array is array (Natural_32 range <>) of Cell;
