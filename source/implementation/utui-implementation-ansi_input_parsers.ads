@@ -33,6 +33,16 @@ is
    function Get_Event
      (Self : in out ANSI_Input_Parser) return uTUI.Events.Event;
 
+   procedure Enable_CPR_Active_Position_Report
+     (Self : in out ANSI_Input_Parser);
+   --  Configure the parser to expect an Active Position Report (CPR) from the
+   --  terminal. Otherwise, the parser interprets a CPR sequence as a key
+   --  event. This expectation is cleared once the report is received.
+   --
+   --  Some terminals can send unsolicited CPR sequences at any time. These
+   --  sequences conflict with key events. Heuristics could improve their
+   --  detection, but none are implemented yet.
+
 private
 
    Maximum_CSI_Parameters      : constant := 2;
@@ -99,6 +109,8 @@ private
    type ANSI_Input_Parser is record
       State : State_Record      := (Kind => Initial);
       Event : uTUI.Events.Event := (Kind => uTUI.Events.None);
+      CPR   : Boolean           := False;
+      --  Indicates if the parser is expecting a CPR from the terminal
    end record;
 
 end uTUI.Implementation.ANSI_Input_Parsers;

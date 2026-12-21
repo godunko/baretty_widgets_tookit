@@ -56,6 +56,8 @@ package body uTUI.Implementation.ANSI_Input_Parsers is
    procedure Decode_CSI (Self : in out ANSI_Input_Parser) is
       Repeat_Count : Natural := 1;
       Modifiers    : uTUI.Events.Modifier_Set := [others => <>];
+      Row          : uTUI.Row_Extent;
+      Column       : uTUI.Column_Extent;
 
       function Decode_Repeat_Count_Modifiers return Boolean;
       --  Decode the repeat count and modifier keys from the CSI parameters
@@ -247,9 +249,50 @@ package body uTUI.Implementation.ANSI_Input_Parsers is
             end if;
 
          when 16#52# =>  --  LATIN CAPITAL LETTER R
-            --  XXX There is conflict with Cursor Position Report sequence
+            if Self.CPR then
+               --  Handling Active Position Report (CPR) sequence when enabled.
 
-            raise Program_Error;
+               Self.CPR := False;
+
+               if Self.State.Last_Parameter > 2 then
+                  --  Invalid CPR sequence, as Last_Parameter should not exceed
+                  --  2.
+
+                  return;
+               end if;
+
+               Row :=
+                 Row_Extent
+                   (if Self.State.Parameters (1).Default
+                    then 1
+                    else Self.State.Parameters (1).Value);
+               Column :=
+                 Column_Extent
+                   (if Self.State.Parameters (2).Default
+                    then 1
+                    else Self.State.Parameters (2).Value);
+
+               Self.Event :=
+                 (Kind     => uTUI.Events.Response,
+                  Response =>
+                    (Kind   => uTUI.Events.CPR,
+                     Row    => Row,
+                     Column => Column));
+
+            else
+               if not Decode_Repeat_Count_Modifiers then
+                  return;
+               end if;
+
+               if Repeat_Count /= 0 then
+                  --  XXX Event repeating is not implemented yet
+
+                  Self.Event :=
+                    (Kind      => uTUI.Events.Key,
+                     Modifiers => Modifiers,
+                     Key       => uTUI.Events.Key_F3);
+               end if;
+            end if;
 
          when 16#53# =>  --  LATIN CAPITAL LETTER S
             if not Decode_Repeat_Count_Modifiers then
@@ -286,6 +329,16 @@ package body uTUI.Implementation.ANSI_Input_Parsers is
             raise Program_Error;
       end case;
    end Decode_CSI;
+
+   ---------------------------------------
+   -- Enable_CPR_Active_Position_Report --
+   ---------------------------------------
+
+   procedure Enable_CPR_Active_Position_Report
+     (Self : in out ANSI_Input_Parser) is
+   begin
+      Self.CPR := True;
+   end Enable_CPR_Active_Position_Report;
 
    ---------------
    -- Get_Event --

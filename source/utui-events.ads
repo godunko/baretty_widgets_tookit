@@ -8,7 +8,7 @@ package uTUI.Events
   with Pure, No_Elaboration_Code_All
 is
 
-   type Event_Kind is (None, Char, Key);
+   type Event_Kind is (None, Response, Char, Key);
 
    type Key_Kind is
      (Key_Escape,
@@ -30,10 +30,26 @@ is
    type Modifier_Set is array (Modifier_Kind) of Boolean
      with Component_Size => 1, Size => 4, Default_Component_Value => False;
 
+   type Response_Kind is (None, CPR);
+
+   type Response_Data (Kind : Response_Kind := None) is record
+      case Kind is
+         when None =>
+            null;
+
+         when CPR =>
+            Row    : uTUI.Row_Extent;
+            Column : uTUI.Column_Extent;
+      end case;
+   end record;
+
    type Event (Kind : Event_Kind := None) is record
       case Kind is
          when None =>
             null;
+
+         when Response =>
+            Response : Response_Data;
 
          when Char | Key =>
             Modifiers : Modifier_Set;
