@@ -19,6 +19,7 @@ package body uTUI.Terminal.Output is
       Result :=
         Interfaces.C_Streams.fputc
           (Interfaces.C_Streams.int (B), Interfaces.C_Streams.stdout);
+      Result := Interfaces.C_Streams.fflush (Interfaces.C_Streams.stdout);
    end Output;
 
    ------------
@@ -34,6 +35,8 @@ package body uTUI.Terminal.Output is
            Interfaces.C_Streams.fputc
              (Interfaces.C_Streams.int (B (J)), Interfaces.C_Streams.stdout);
       end loop;
+
+      Result := Interfaces.C_Streams.fflush (Interfaces.C_Streams.stdout);
    end Output;
 
 end uTUI.Terminal.Output;
