@@ -75,7 +75,7 @@ package body uTUI.Cell_Buffers is
          return Self.Cells (Index (Self, Position));
 
       else
-         raise Program_Error;
+         return (others => <>);
       end if;
    end Get;
 
@@ -154,9 +154,6 @@ package body uTUI.Cell_Buffers is
          Self.Cells (Cell)           := Value;
          Self.Durty_Rows (Row)       := True;
          Self.Durty_Columns (Column) := True;
-
-      else
-         raise Program_Error;
       end if;
    end Set;
 
