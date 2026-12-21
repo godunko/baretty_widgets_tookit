@@ -16,7 +16,7 @@ package body uTUI.Styles.ANSI is
    type SGR_Code is range 0 .. 107;
 
    Foreground_Mapping : constant array (uTUI.Styles.Color_Value) of SGR_Code :=
-     (Default        => 39,
+     [Default        => 39,
       Black          => 30,
       Red            => 31,
       Green          => 32,
@@ -32,10 +32,10 @@ package body uTUI.Styles.ANSI is
       Bright_Blue    => 94,
       Bright_Magenta => 95,
       Bright_Cyan    => 96,
-      Bright_White   => 97);
+      Bright_White   => 97];
 
    Background_Mapping : constant array (uTUI.Styles.Color_Value) of SGR_Code :=
-     (Default        => 49,
+     [Default        => 49,
       Black          => 40,
       Red            => 41,
       Green          => 42,
@@ -51,17 +51,17 @@ package body uTUI.Styles.ANSI is
       Bright_Blue    => 104,
       Bright_Magenta => 105,
       Bright_Cyan    => 106,
-      Bright_White   => 107);
+      Bright_White   => 107];
 
    procedure Append
      (Item    : uTUI.Code_Unit;
       Encoded : in out uTUI.Code_Unit_Array;
-      Last    : in out Natural);
+      Last    : in out Natural_32);
 
    procedure Encode
      (Item            : SGR_Code;
       Encoded         : in out uTUI.Code_Unit_Array;
-      Last            : in out Natural;
+      Last            : in out Natural_32;
       Parameter_Added : in out Boolean);
 
    ------------
@@ -71,7 +71,7 @@ package body uTUI.Styles.ANSI is
    procedure Append
      (Item    : uTUI.Code_Unit;
       Encoded : in out uTUI.Code_Unit_Array;
-      Last    : in out Natural) is
+      Last    : in out Natural_32) is
    begin
       Last           := @ + 1;
       Encoded (Last) := Item;
@@ -84,12 +84,12 @@ package body uTUI.Styles.ANSI is
    procedure Encode
      (Item            : SGR_Code;
       Encoded         : in out uTUI.Code_Unit_Array;
-      Last            : in out Natural;
+      Last            : in out Natural_32;
       Parameter_Added : in out Boolean)
    is
       use type A0B.Types.Unsigned_32;
 
-      Aux : A0B.Types.Unsigned_32 := A0B.Types.Unsigned_32 (Item);
+      Aux : constant A0B.Types.Unsigned_32 := A0B.Types.Unsigned_32 (Item);
 
    begin
       if Parameter_Added then
@@ -122,14 +122,12 @@ package body uTUI.Styles.ANSI is
 
    procedure Encode
      (Style   : uTUI.Styles.Cell_Style;
-      Encoded : out uTUI.Code_Unit_Array;
-      Last    : out Natural)
+      Encoded : in out uTUI.Code_Unit_Array;
+      Last    : in out Natural_32)
    is
       Parameter_Added : Boolean := False;
 
    begin
-      Last := Encoded'First - 1;
-
       Append (ESCAPE, Encoded, Last);
       Append (LEFT_SQUARE_BRACKET, Encoded, Last);
 
@@ -202,16 +200,14 @@ package body uTUI.Styles.ANSI is
    procedure Encode
      (Active  : uTUI.Styles.Cell_Style;
       Style   : uTUI.Styles.Cell_Style;
-      Encoded : out uTUI.Code_Unit_Array;
-      Last    : out Natural)
+      Encoded : in out uTUI.Code_Unit_Array;
+      Last    : in out Natural_32)
    is
       Parameter_Added : Boolean := False;
       Intensity_Reset : Boolean := False;
       --  Whether the intensity has been reset during encoding with 22 code.
 
    begin
-      Last := Encoded'First - 1;
-
       if Active = Style then
          return;
       end if;
