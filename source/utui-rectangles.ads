@@ -23,7 +23,10 @@ is
       Right  : Column_Coordinate := 0;
       Bottom : Row_Coordinate    := 0;
       Left   : Column_Coordinate := 0;
-   end record;
+   end record
+     with Dynamic_Predicate =>
+       Rectangle.Top <= Rectangle.Bottom
+       and then Rectangle.Left <= Rectangle.Right;
 
    function Is_Empty (Self : Rectangle) return Boolean;
 

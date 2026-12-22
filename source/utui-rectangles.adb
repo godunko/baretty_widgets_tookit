@@ -49,18 +49,23 @@ package body uTUI.Rectangles is
 
    function Intersection
      (A : Rectangle;
-      B : Rectangle) return Rectangle is
+      B : Rectangle) return Rectangle
+   is
+      Top    : constant Row_Coordinate := Row_Coordinate'Max (A.Top, B.Top);
+      Bottom : constant Row_Coordinate :=
+        Row_Coordinate'Min (A.Bottom, B.Bottom);
+      Left   : constant Column_Coordinate :=
+        Column_Coordinate'Max (A.Left, B.Left);
+      Right  : constant Column_Coordinate :=
+        Column_Coordinate'Min (A.Right, B.Right);
+
    begin
-      return Result : Rectangle :=
-        (Top    => Row_Coordinate'Max (A.Top,    B.Top),
-         Bottom => Row_Coordinate'Min (A.Bottom, B.Bottom),
-         Left   => Column_Coordinate'Max (A.Left,   B.Left),
-         Right  => Column_Coordinate'Min (A.Right,  B.Right))
-      do
-         if Is_Empty (Result) then
-            Result := (others => <>);
-         end if;
-      end return;
+      if Top >= Bottom or else Left >= Right then
+         return (others => <>);
+
+      else
+         return (Top => Top, Right => Right, Bottom => Bottom, Left => Left);
+      end if;
    end Intersection;
 
    --------------
