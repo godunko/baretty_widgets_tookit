@@ -27,30 +27,18 @@ package body uTUI.Widgets is
    -- Height --
    ------------
 
-   function Height (Self : Widget) return uTUI.Row_Extent is
-   begin
-      return Self.Bounds.Bottom - Self.Bounds.Top;
-   end Height;
-
-   ----------------
-   -- Set_Bounds --
-   ----------------
-
-   procedure Set_Bounds
-     (Self   : in out Widget;
-      Bounds : uTUI.Rectangles.Rectangle) is
-   begin
-      Self.Bounds := Bounds;
-      Self.On_Bounds_Changed;
-   end Set_Bounds;
+   --  function Height (Self : Widget'Class) return uTUI.Row_Extent is
+   --  begin
+   --     return Self.Bounds.Bottom - Self.Bounds.Top;
+   --  end Height;
 
    -----------
    -- Width --
    -----------
 
-   function Width (Self : Widget) return uTUI.Column_Extent is
-   begin
-      return Self.Bounds.Right - Self.Bounds.Left;
-   end Width;
+   --  function Width (Self : Widget) return uTUI.Column_Extent is
+   --  begin
+   --     return Self.Bounds.Right - Self.Bounds.Left;
+   --  end Width;
 
 end uTUI.Widgets;

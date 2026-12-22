@@ -7,40 +7,32 @@
 --  Root type for all widgets
 
 with uTUI.Canvases;
-with uTUI.Rectangles;
+
+private with uTUI.Implementation.Views_Geometry;
 
 package uTUI.Widgets
-  with Pure  --  , No_Elaboration_Code_All
+  with Pure
 is
 
    type Widget is tagged limited private;
 
+   type Widget_Access is access all Widget'Class with Storage_Size => 0;
+
    not overriding procedure Draw
      (Self : in out Widget; C : in out uTUI.Canvases.Canvas'Class);
 
-   not overriding procedure On_Bounds_Changed (Self : in out Widget) is null;
+   procedure On_Bounds_Changed (Self : in out Widget) is null;
 
-   procedure Set_Bounds
-     (Self   : in out Widget;
-      Bounds : uTUI.Rectangles.Rectangle);
-   --  Set the bounds of the widget relative to parent widget.
-   --
-   --  XXX This subprogram is not intended for direct use by widgets. Parent
-   --  widgets should call this to set the bounds of their child widgets.
-   --
-   --  XXX Probably be refactored to enforce proper encapsulation of widget
-   --  bounds.
+   --  function Width (Self : Widget'Class) return uTUI.Column_Extent;
 
-   function Width (Self : Widget) return uTUI.Column_Extent;
-
-   function Height (Self : Widget) return uTUI.Row_Extent;
+   --  function Height (Self : Widget'Class) return uTUI.Row_Extent;
 
 private
 
-   type Widget is tagged limited record
-      Bounds : uTUI.Rectangles.Rectangle;
-      --  Like `Set_Bounds`, this field should not be accessed directly by
-      --  widgets.
+   type Widget is
+     limited new uTUI.Implementation.Views_Geometry.View_Geometry with
+   record
+      null;
    end record;
 
 end uTUI.Widgets;
