@@ -10,6 +10,7 @@
 
 pragma Restrictions (No_Elaboration_Code);
 
+limited with uTUI.Extents;
 limited with uTUI.Points;
 limited with uTUI.Vectors;
 
@@ -25,6 +26,11 @@ is
    end record;
 
    function Is_Empty (Self : Rectangle) return Boolean;
+
+   function Construct
+     (Origin : uTUI.Points.Point;
+      Extent : uTUI.Extents.Extent) return Rectangle;
+   --  Constructs a rectangle from the given origin point and extent.
 
    function Contains
      (Self  : Rectangle;

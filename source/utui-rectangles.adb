@@ -4,10 +4,31 @@
 --  SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 --
 
+with uTUI.Extents;
 with uTUI.Points;
 with uTUI.Vectors;
 
 package body uTUI.Rectangles is
+
+   ---------------
+   -- Construct --
+   ---------------
+
+   function Construct
+     (Origin : uTUI.Points.Point;
+      Extent : uTUI.Extents.Extent) return Rectangle is
+   begin
+      if uTUI.Extents.Is_Empty (Extent) then
+         return (0, 0, 0, 0);
+
+      else
+         return
+           (Top    => Origin.Row,
+            Bottom => Origin.Row + Extent.Rows,
+            Left   => Origin.Column,
+            Right  => Origin.Column + Extent.Columns);
+      end if;
+   end Construct;
 
    --------------
    -- Contains --
