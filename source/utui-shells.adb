@@ -1,0 +1,87 @@
+--
+--  Copyright (C) 2026, Vadim Godunko <vgodunko@gmail.com>
+--
+--  SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+--
+
+with uTUI.Extents;
+with uTUI.Points;
+with uTUI.Rectangles;
+with uTUI.Widgets.Internals;
+
+package body uTUI.Shells is
+
+   --------------------
+   -- Dispatch_Event --
+   --------------------
+
+   not overriding procedure Dispatch_Event
+     (Self  : in out Shell;
+      Event : uTUI.Events.Event) is
+   begin
+      case Event.Kind is
+         when uTUI.Events.None | uTUI.Events.Char | uTUI.Events.Key =>
+            null;
+
+         when uTUI.Events.Response =>
+            uTUI.Widgets.Internals.Set_Bounds
+              (Self.Root.all,
+               uTUI.Rectangles.Construct
+                 (uTUI.Points.Point'(0, 0),
+                  uTUI.Extents.Extent'
+                    (Event.Response.Row, Event.Response.Column)));
+            Self.State := Normal;
+      end case;
+   end Dispatch_Event;
+
+   ----------
+   -- Draw --
+   ----------
+
+   not overriding procedure Draw
+     (Self : in out Shell; Canvas : in out uTUI.Canvases.Canvas'Class)
+   is
+      use type uTUI.Widgets.Widget_Access;
+
+   begin
+      if Self.State /= Normal then
+         return;
+      end if;
+
+      if Self.Root /= null then
+         Self.Root.Draw (Canvas);
+      end if;
+   end Draw;
+
+   ------------------
+   -- Need_Request --
+   ------------------
+
+   not overriding procedure Need_Request
+     (Self    : in out Shell;
+      Request : in out Shells.Request) is
+   begin
+      case Self.State is
+         when Initial =>
+            Request := (Kind => CUP_DSR_6);
+            Self.State := CUP_DSR_6;
+
+         when CUP_DSR_6 =>
+            Request := (Kind => None);
+
+         when Normal =>
+            Request := (Kind => None);
+      end case;
+   end Need_Request;
+
+   --------------
+   -- Set_Root --
+   --------------
+
+   procedure Set_Root
+     (Self : in out Shell'Class; Root : uTUI.Widgets.Widget_Access) is
+   begin
+      Self.Root := Root;
+   end Set_Root;
+
+end uTUI.Shells;
