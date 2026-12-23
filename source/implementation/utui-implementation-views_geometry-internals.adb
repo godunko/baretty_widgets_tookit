@@ -9,6 +9,16 @@ pragma Restrictions (No_Elaboration_Code);
 package body uTUI.Implementation.Views_Geometry.Internals is
 
    ----------------
+   -- Get_Bounds --
+   ----------------
+
+   function Get_Bounds
+     (View : View_Geometry'Class) return uTUI.Rectangles.Rectangle is
+   begin
+      return View.Bounds;
+   end Get_Bounds;
+
+   ----------------
    -- Set_Bounds --
    ----------------
 

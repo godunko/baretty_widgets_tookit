@@ -5,8 +5,8 @@
 --
 
 with uTUI.Extents;
+with uTUI.Implementation.Views_Geometry.Internals;
 with uTUI.Points;
-with uTUI.Rectangles;
 with uTUI.Widgets.Internals;
 
 package body uTUI.Widgets.Shells is
@@ -30,7 +30,7 @@ package body uTUI.Widgets.Shells is
                  (uTUI.Points.Point'(0, 0),
                   uTUI.Extents.Extent'
                     (Event.Response.Row, Event.Response.Column)));
-            Self.State := Normal;
+            Self.State := Redraw;
       end case;
    end Dispatch_Event;
 
@@ -41,7 +41,7 @@ package body uTUI.Widgets.Shells is
    not overriding procedure Draw
      (Self : in out Shell; Canvas : in out uTUI.Canvases.Canvas'Class) is
    begin
-      if Self.State /= Normal then
+      if Self.State /= Redraw then
          return;
       end if;
 
@@ -66,10 +66,27 @@ package body uTUI.Widgets.Shells is
          when CUP_DSR_6 =>
             Request := (Kind => None);
 
-         when Normal =>
+         when Redraw | Normal =>
             Request := (Kind => None);
       end case;
    end Need_Request;
+
+   ----------------
+   -- Query_Draw --
+   ----------------
+
+   not overriding procedure Query_Draw
+     (Self : in out Shell; Bounds : out uTUI.Rectangles.Rectangle) is
+   begin
+      if Self.State = Redraw then
+         Bounds :=
+           uTUI.Implementation.Views_Geometry.Internals.Get_Bounds
+             (Self.Root.all);
+
+      else
+         Bounds := (others => <>);
+      end if;
+   end Query_Draw;
 
    --------------
    -- Set_Root --

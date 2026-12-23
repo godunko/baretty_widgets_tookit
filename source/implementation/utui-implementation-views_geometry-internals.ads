@@ -17,4 +17,7 @@ is
      (View   : in out View_Geometry'Class;
       Bounds : uTUI.Rectangles.Rectangle);
 
+   function Get_Bounds
+     (View : View_Geometry'Class) return uTUI.Rectangles.Rectangle;
+
 end uTUI.Implementation.Views_Geometry.Internals;

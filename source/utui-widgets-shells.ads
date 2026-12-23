@@ -12,6 +12,7 @@
 
 with uTUI.Canvases;
 with uTUI.Events;
+with uTUI.Rectangles;
 
 package uTUI.Widgets.Shells
   with Pure
@@ -34,6 +35,11 @@ is
    procedure Set_Root
      (Self : in out Shell'Class; Root : uTUI.Widgets.Widget_Access);
 
+   not overriding procedure Query_Draw
+     (Self : in out Shell; Bounds : out uTUI.Rectangles.Rectangle);
+   --  Request the bounds of the shell for drawing purposes. Empty rectangle
+   --  means that redraw is not needed.
+
    not overriding procedure Draw
      (Self : in out Shell; Canvas : in out uTUI.Canvases.Canvas'Class);
 
@@ -49,7 +55,7 @@ is
 
 private
 
-   type State_Kind is (Initial, CUP_DSR_6, Normal);
+   type State_Kind is (Initial, CUP_DSR_6, Redraw, Normal);
 
    type Shell is tagged limited record
       Root  : uTUI.Widgets.Widget_Access;

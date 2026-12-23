@@ -111,6 +111,7 @@ package body uTUI.Application is
       Event   : uTUI.Events.Event;
       Last    : Natural_32;
       Success : Boolean := True;
+      Bounds  : uTUI.Rectangles.Rectangle;
 
    begin
       loop
@@ -151,42 +152,33 @@ package body uTUI.Application is
                   Shell.Dispatch_Event (Event);
                end if;
 
-               if Event.Kind = uTUI.Events.Response then
-                  --  Handle the response here
-
-                  declare
-                     Screen_Top  : constant uTUI.Row_Coordinate := 0;
-                     Screen_Left : constant uTUI.Column_Coordinate := 0;
-
-                  begin
-                     uTUI.Implementation.Render_Planners.Initialize
-                       (Planner,
-                        (Top    => Screen_Top,
-                         Right  => Screen_Left + Event.Response.Column,
-                         Bottom => Screen_Top + Event.Response.Row,
-                         Left   => Screen_Left));
-
-                     declare
-                        Area : uTUI.Rectangles.Rectangle;
-
-                     begin
-                        while uTUI.Implementation.Render_Planners.Next
-                                (Planner, Area)
-                        loop
-                           Frame.Clear;
-                           Shell.Draw (Canvas);
-                           uTUI.Implementation.ANSI_Output_Encoders.Encode
-                             (Canvas.Buffer.all, Buffer, Last => Last);
-                           uTUI.Terminal.Output.Output
-                             (Buffer (Buffer'First .. Last));
-                        end loop;
-                     end;
-                  end;
-               end if;
-
             else
                Done_Reasons (Terminal_Input) := True;
             end if;
+         end if;
+
+         --  Redraw stage
+
+         Shell.Query_Draw (Bounds);
+
+         if not uTUI.Rectangles.Is_Empty (Bounds) then
+            uTUI.Implementation.Render_Planners.Initialize (Planner, Bounds);
+
+            declare
+               Area : uTUI.Rectangles.Rectangle;
+
+            begin
+               while uTUI.Implementation.Render_Planners.Next
+                       (Planner, Area)
+               loop
+                  Frame.Clear;
+                  Shell.Draw (Canvas);
+                  uTUI.Implementation.ANSI_Output_Encoders.Encode
+                    (Canvas.Buffer.all, Buffer, Last => Last);
+                  uTUI.Terminal.Output.Output
+                    (Buffer (Buffer'First .. Last));
+               end loop;
+            end;
          end if;
 
          if Done_Reasons (Terminal_Input) then
