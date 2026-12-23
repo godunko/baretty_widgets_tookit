@@ -23,5 +23,4 @@ gnat_native = "*"
 utui_core = "*"
 
 [[pins]]
-a0b_base = { path = "../../a0b-base" }
 utui_core = { path = ".." }
