@@ -21,7 +21,10 @@ package body uTUI.Widgets.Containers.Main_Windows is
           Right  => 0 + Self.Width,
           Bottom => 0 + Self.Height,
           Left   => 0),
-         (Background => uTUI.Styles.Blue, others => <>));
+         (Foreground => uTUI.Styles.Blue,
+          Background => uTUI.Styles.White,
+          Fill       => LIGHT_SHADE,
+          others => <>));
    end Draw;
 
 end uTUI.Widgets.Containers.Main_Windows;
