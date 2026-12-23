@@ -9,7 +9,7 @@ pragma Ada_2022;
 with Interfaces.C;
 with System;
 
-package body uTUI.Terminal.Input is
+package body uTUI.Terminal.IO is
 
    task Input_Task;
 
@@ -79,7 +79,7 @@ package body uTUI.Terminal.Input is
 
    procedure Initialize (Input_Callback : A0B.Callbacks.Callback) is
    begin
-      Input.Input_Callback := Input_Callback;
+      IO.Input_Callback := Input_Callback;
    end Initialize;
 
    ----------------
@@ -184,4 +184,4 @@ package body uTUI.Terminal.Input is
 
    end Queue;
 
-end uTUI.Terminal.Input;
+end uTUI.Terminal.IO;

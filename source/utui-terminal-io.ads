@@ -6,7 +6,7 @@
 
 with A0B.Callbacks;
 
-package uTUI.Terminal.Input is
+package uTUI.Terminal.IO is
 
    procedure Initialize (Input_Callback : A0B.Callbacks.Callback);
 
@@ -19,4 +19,4 @@ package uTUI.Terminal.Input is
       Last        : Natural_32;
       On_Finished : A0B.Callbacks.Callback);
 
-end uTUI.Terminal.Input;
+end uTUI.Terminal.IO;

@@ -20,7 +20,7 @@ with uTUI.Implementation.ANSI_Output_Encoders;
 with uTUI.Implementation.Render_Planners;
 with uTUI.Rectangles;
 with uTUI.Shells;
-with uTUI.Terminal.Input;
+with uTUI.Terminal.IO;
 
 package body uTUI.Application is
 
@@ -67,7 +67,7 @@ package body uTUI.Application is
 
    procedure Finalize is
    begin
-      uTUI.Terminal.Input.Finalize;
+      uTUI.Terminal.IO.Finalize;
    end Finalize;
 
    ----------------
@@ -76,7 +76,7 @@ package body uTUI.Application is
 
    procedure Initialize is
    begin
-      uTUI.Terminal.Input.Initialize (On_Terminal_Input_Callbacks.Create);
+      uTUI.Terminal.IO.Initialize (On_Terminal_Input_Callbacks.Create);
    end Initialize;
 
    ----------
@@ -151,7 +151,7 @@ package body uTUI.Application is
                     .Enable_CPR_Active_Position_Report (Input_Parser);
 
                   Output_Active := True;
-                  uTUI.Terminal.Input.Output
+                  uTUI.Terminal.IO.Output
                     (Buffer, Last, On_Terminal_Output_Callbacks.Create);
             end case;
          end if;
@@ -159,7 +159,7 @@ package body uTUI.Application is
          --  Handle terminal input
 
          if not Done_Reasons (Terminal_Input) then
-            Token := uTUI.Terminal.Input.Get;
+            Token := uTUI.Terminal.IO.Get;
 
             if Token.Has_Code or Token.Error or Token.Timeout then
                uTUI.Implementation.ANSI_Input_Parsers.Process
@@ -198,7 +198,7 @@ package body uTUI.Application is
                     (Canvas.Buffer.all, Buffer, Last => Last);
 
                   Output_Active := True;
-                  uTUI.Terminal.Input.Output
+                  uTUI.Terminal.IO.Output
                     (Buffer, Last, On_Terminal_Output_Callbacks.Create);
 
                else
