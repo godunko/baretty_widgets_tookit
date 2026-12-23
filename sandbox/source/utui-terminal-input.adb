@@ -4,6 +4,8 @@
 --  SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 --
 
+pragma Ada_2022;
+
 with Interfaces.C;
 
 package body uTUI.Terminal.Input is
@@ -25,6 +27,12 @@ package body uTUI.Terminal.Input is
       Shutdown : in out Interfaces.C.C_bool)
      with Import, Convention => C, External_Name => "terminal_input_poll";
 
+   Input_Callback : A0B.Callbacks.Callback;
+
+   type Token_Index is mod 16;
+
+   type Token_Array is array (Token_Index) of Input_Token;
+
    protected Queue is
 
       procedure Put (Item : Input_Token);
@@ -32,7 +40,9 @@ package body uTUI.Terminal.Input is
       procedure Get (Item : out Input_Token);
 
    private
-      Buffer : Input_Token;
+      Buffer : Token_Array;
+      Head   : Token_Index := Token_Index'First;
+      Tail   : Token_Index := Token_Index'First;
    end Queue;
 
    --------------
@@ -59,9 +69,9 @@ package body uTUI.Terminal.Input is
    -- Initialize --
    ----------------
 
-   procedure Initialize is
+   procedure Initialize (Input_Callback : A0B.Callbacks.Callback) is
    begin
-      null;
+      Input.Input_Callback := Input_Callback;
    end Initialize;
 
    ----------------
@@ -90,6 +100,8 @@ package body uTUI.Terminal.Input is
              Error    => False,
              Timeout  => Boolean (Timeout),
              others   => <>));
+
+         A0B.Callbacks.Emit (Input_Callback);
       end loop;
 
       terminal_finalize;
@@ -107,13 +119,23 @@ package body uTUI.Terminal.Input is
 
       procedure Get (Item : out Input_Token) is
       begin
-         Item   := Buffer;
-         Buffer :=
-           (Code     => 0,
-            Has_Code => False,
-            Error    => False,
-            Timeout  => False,
-            others   => <>);
+         if Head = Tail then
+            Item := (Code     => 0,
+                     Has_Code => False,
+                     Error    => False,
+                     Timeout  => False,
+                     others   => <>);
+
+         else
+            Head := @ + 1;
+            Item := Buffer (Head);
+            Buffer (Head) :=
+              (Code     => 0,
+               Has_Code => False,
+               Error    => False,
+               Timeout  => False,
+               others   => <>);
+         end if;
       end Get;
 
       ---------
@@ -122,7 +144,8 @@ package body uTUI.Terminal.Input is
 
       procedure Put (Item : Input_Token) is
       begin
-         Buffer := Item;
+         Tail := @ + 1;
+         Buffer (Tail) := Item;
       end Put;
 
    end Queue;
