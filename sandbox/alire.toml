@@ -19,8 +19,10 @@ generate_c = false
 "*" = "development"
 
 [[depends-on]]
+a0b_awaits_astc = "*"
 gnat_native = "*"
 utui_core = "*"
 
 [[pins]]
+a0b_awaits_astc = { path = "../../a0b-awaits-astc" }
 utui_core = { path = ".." }

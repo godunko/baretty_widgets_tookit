@@ -19,7 +19,10 @@ generate_gpr = true
 generate_c = false
 
 [[depends-on]]
+a0b_awaits = "*"
 a0b_base = "*"
+a0b_callbacks = "*"
+atomic = "*"
 
 [[pins]]
 a0b_base = { path = "../a0b-base" }

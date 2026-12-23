@@ -4,9 +4,11 @@
 --  SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 --
 
+with A0B.Callbacks;
+
 package uTUI.Terminal.Input is
 
-   procedure Initialize;
+   procedure Initialize (Input_Callback : A0B.Callbacks.Callback);
 
    procedure Finalize;
 

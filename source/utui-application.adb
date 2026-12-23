@@ -6,6 +6,12 @@
 
 pragma Ada_2022;
 
+with Ada.Unchecked_Conversion;
+
+with A0B.Awaits;
+with A0B.Callbacks.Generic_Parameterless;
+with Atomic.Unsigned_32;
+
 with uTUI.Canvases;
 with uTUI.Events;
 with uTUI.Cell_Buffers;
@@ -27,6 +33,30 @@ package body uTUI.Application is
    Planner      : uTUI.Implementation.Render_Planners.Render_Planner
                     (Frame'Access);
 
+   type Wakeup_Reason is (Terminal_Input);
+
+   type Wakeup_Reason_Set is
+     array (Wakeup_Reason) of Boolean with Component_Size => 1, Size => 32;
+
+   function To_Reason_Set is
+     new Ada.Unchecked_Conversion (Unsigned_32, Wakeup_Reason_Set);
+
+   Await           : aliased A0B.Awaits.Await;
+   Wakeup_Reasons  : aliased Atomic.Unsigned_32.Instance :=
+     Atomic.Unsigned_32.Init (0);
+   Done_Reasons    : Wakeup_Reason_Set := [others => False];
+   Wakeup_Callback : constant A0B.Callbacks.Callback :=
+     A0B.Awaits.Create_Callback (Await);
+
+   procedure On_Terminal_Input;
+   --  Callback for terminal input events. This callback is called from the
+   --  context of another task or from the interrupt context.
+
+   package On_Terminal_Input_Callbacks is
+     new A0B.Callbacks.Generic_Parameterless (On_Terminal_Input);
+
+   function Mask (Reason : Wakeup_Reason) return Unsigned_32;
+
    --------------
    -- Finalize --
    --------------
@@ -42,8 +72,32 @@ package body uTUI.Application is
 
    procedure Initialize is
    begin
-      uTUI.Terminal.Input.Initialize;
+      uTUI.Terminal.Input.Initialize (On_Terminal_Input_Callbacks.Create);
    end Initialize;
+
+   ----------
+   -- Mask --
+   ----------
+
+   function Mask (Reason : Wakeup_Reason) return Unsigned_32 is
+      Value : aliased Unsigned_32 := 0;
+      Bits  : Wakeup_Reason_Set with Import, Address => Value'Address;
+
+   begin
+      Bits (Reason) := True;
+
+      return Value;
+   end Mask;
+
+   -----------------------
+   -- On_Terminal_Input --
+   -----------------------
+
+   procedure On_Terminal_Input is
+   begin
+      Atomic.Unsigned_32.Op_OR (Wakeup_Reasons, Mask (Terminal_Input));
+      A0B.Callbacks.Emit (Wakeup_Callback);
+   end On_Terminal_Input;
 
    ---------
    -- Run --
@@ -56,6 +110,7 @@ package body uTUI.Application is
       Token   : uTUI.Terminal.Input_Token;
       Event   : uTUI.Events.Event;
       Last    : Natural_32;
+      Success : Boolean := True;
 
    begin
       loop
@@ -82,51 +137,68 @@ package body uTUI.Application is
                  .Enable_CPR_Active_Position_Report (Input_Parser);
          end case;
 
-         Token := uTUI.Terminal.Input.Get;
+         if not Done_Reasons (Terminal_Input) then
+            Token := uTUI.Terminal.Input.Get;
 
-         if Token.Has_Code or Token.Error or Token.Timeout then
-            uTUI.Implementation.ANSI_Input_Parsers.Process
-              (Input_Parser, Token);
-            Event :=
-              uTUI.Implementation.ANSI_Input_Parsers.Get_Event (Input_Parser);
+            if Token.Has_Code or Token.Error or Token.Timeout then
+               uTUI.Implementation.ANSI_Input_Parsers.Process
+                 (Input_Parser, Token);
+               Event :=
+                 uTUI.Implementation.ANSI_Input_Parsers.Get_Event
+                   (Input_Parser);
 
-            if Event.Kind /= uTUI.Events.None then
-               Shell.Dispatch_Event (Event);
-            end if;
+               if Event.Kind /= uTUI.Events.None then
+                  Shell.Dispatch_Event (Event);
+               end if;
 
-            if Event.Kind = uTUI.Events.Response then
-               --  Handle the response here
-
-               declare
-                  Screen_Top  : constant uTUI.Row_Coordinate := 0;
-                  Screen_Left : constant uTUI.Column_Coordinate := 0;
-
-               begin
-                  uTUI.Implementation.Render_Planners.Initialize
-                    (Planner,
-                     (Top    => Screen_Top,
-                      Right  => Screen_Left + Event.Response.Column,
-                      Bottom => Screen_Top + Event.Response.Row,
-                      Left   => Screen_Left));
+               if Event.Kind = uTUI.Events.Response then
+                  --  Handle the response here
 
                   declare
-                     Area : uTUI.Rectangles.Rectangle;
+                     Screen_Top  : constant uTUI.Row_Coordinate := 0;
+                     Screen_Left : constant uTUI.Column_Coordinate := 0;
 
                   begin
-                     while uTUI.Implementation.Render_Planners.Next
-                                 (Planner, Area)
-                     loop
-                        Frame.Clear;
-                        Shell.Draw (Canvas);
-                        --  Root.Draw (Canvas);
-                        uTUI.Implementation.ANSI_Output_Encoders.Encode
-                          (Canvas.Buffer.all, Buffer, Last => Last);
-                        uTUI.Terminal.Output.Output
-                          (Buffer (Buffer'First .. Last));
-                     end loop;
+                     uTUI.Implementation.Render_Planners.Initialize
+                       (Planner,
+                        (Top    => Screen_Top,
+                         Right  => Screen_Left + Event.Response.Column,
+                         Bottom => Screen_Top + Event.Response.Row,
+                         Left   => Screen_Left));
+
+                     declare
+                        Area : uTUI.Rectangles.Rectangle;
+
+                     begin
+                        while uTUI.Implementation.Render_Planners.Next
+                                (Planner, Area)
+                        loop
+                           Frame.Clear;
+                           Shell.Draw (Canvas);
+                           uTUI.Implementation.ANSI_Output_Encoders.Encode
+                             (Canvas.Buffer.all, Buffer, Last => Last);
+                           uTUI.Terminal.Output.Output
+                             (Buffer (Buffer'First .. Last));
+                        end loop;
+                     end;
                   end;
-               end;
+               end if;
+
+            else
+               Done_Reasons (Terminal_Input) := True;
             end if;
+         end if;
+
+         if Done_Reasons (Terminal_Input) then
+            A0B.Awaits.Suspend_Until_Callback (Await, Success);
+
+            declare
+               Reasons : Unsigned_32;
+
+            begin
+               Atomic.Unsigned_32.Exchange (Wakeup_Reasons, 0, Reasons);
+               Done_Reasons := @ and not To_Reason_Set (Reasons);
+            end;
          end if;
       end loop;
    end Run;
