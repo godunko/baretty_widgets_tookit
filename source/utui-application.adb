@@ -21,7 +21,6 @@ with uTUI.Implementation.Render_Planners;
 with uTUI.Rectangles;
 with uTUI.Shells;
 with uTUI.Terminal.Input;
-with uTUI.Terminal.Output;
 
 package body uTUI.Application is
 
@@ -29,11 +28,11 @@ package body uTUI.Application is
    Frame        : aliased uTUI.Cell_Buffers.Static_Cell_Buffer (256, 256, 256);
    Canvas       : uTUI.Canvases.Canvas (Frame'Access);
    Shell        : uTUI.Shells.Shell;
-   Buffer       : uTUI.Code_Unit_Array (1 .. 4_096);
+   Buffer       : aliased uTUI.Code_Unit_Array := [1 .. 4_096 => <>];
    Planner      : uTUI.Implementation.Render_Planners.Render_Planner
                     (Frame'Access);
 
-   type Wakeup_Reason is (Terminal_Input);
+   type Wakeup_Reason is (Terminal_Input, Terminal_Output);
 
    type Wakeup_Reason_Set is
      array (Wakeup_Reason) of Boolean with Component_Size => 1, Size => 32;
@@ -51,6 +50,11 @@ package body uTUI.Application is
    procedure On_Terminal_Input;
    --  Callback for terminal input events. This callback is called from the
    --  context of another task or from the interrupt context.
+
+   procedure On_Terminal_Output;
+
+   package On_Terminal_Output_Callbacks is
+     new A0B.Callbacks.Generic_Parameterless (On_Terminal_Output);
 
    package On_Terminal_Input_Callbacks is
      new A0B.Callbacks.Generic_Parameterless (On_Terminal_Input);
@@ -99,6 +103,16 @@ package body uTUI.Application is
       A0B.Callbacks.Emit (Wakeup_Callback);
    end On_Terminal_Input;
 
+   ------------------------
+   -- On_Terminal_Output --
+   ------------------------
+
+   procedure On_Terminal_Output is
+   begin
+      Atomic.Unsigned_32.Op_OR (Wakeup_Reasons, Mask (Terminal_Output));
+      A0B.Callbacks.Emit (Wakeup_Callback);
+   end On_Terminal_Output;
+
    ---------
    -- Run --
    ---------
@@ -112,31 +126,37 @@ package body uTUI.Application is
       Last    : Natural_32;
       Success : Boolean := True;
       Bounds  : uTUI.Rectangles.Rectangle;
+      Area    : uTUI.Rectangles.Rectangle;
+      Output_Active    : Boolean := False;
+      Rendering_Active : Boolean := False;
 
    begin
       loop
-         --  XXX It might be better to move request handling after completion
-         --  of event dispatching.
+         if not Output_Active and not Rendering_Active then
+            Shell.Need_Request (Request);
 
-         Shell.Need_Request (Request);
+            case Request.Kind is
+               when uTUI.Shells.None =>
+                  null;
 
-         case Request.Kind is
-            when uTUI.Shells.None =>
-               null;
+               when uTUI.Shells.CUP_DSR_6 =>
+                  Last := Buffer'First - 1;
+                  uTUI.Implementation.ANSI_Output_Encoders
+                    .Encode_CUP_Cursor_Position
+                       ((9_998, 9_998), Buffer, Last => Last);
+                  uTUI.Implementation.ANSI_Output_Encoders
+                    .Encode_DSR_Device_Status_Report
+                       (6, Buffer, Last => Last);
+                  uTUI.Implementation.ANSI_Input_Parsers
+                    .Enable_CPR_Active_Position_Report (Input_Parser);
 
-            when uTUI.Shells.CUP_DSR_6 =>
-               Last := Buffer'First - 1;
-               uTUI.Implementation.ANSI_Output_Encoders
-                 .Encode_CUP_Cursor_Position
-                    ((9_998, 9_998), Buffer, Last => Last);
-               uTUI.Implementation.ANSI_Output_Encoders
-                 .Encode_DSR_Device_Status_Report
-                    (6, Buffer, Last => Last);
-               uTUI.Terminal.Output.Output (Buffer (Buffer'First .. Last));
+                  Output_Active := True;
+                  uTUI.Terminal.Input.Output
+                    (Buffer, Last, On_Terminal_Output_Callbacks.Create);
+            end case;
+         end if;
 
-               uTUI.Implementation.ANSI_Input_Parsers
-                 .Enable_CPR_Active_Position_Report (Input_Parser);
-         end case;
+         --  Handle terminal input
 
          if not Done_Reasons (Terminal_Input) then
             Token := uTUI.Terminal.Input.Get;
@@ -157,39 +177,53 @@ package body uTUI.Application is
             end if;
          end if;
 
-         --  Redraw stage
+         --  Continue a redraw only when the output buffer is available.
 
-         Shell.Query_Draw (Bounds);
+         if not Output_Active then
+            if not Rendering_Active then
+               Shell.Query_Draw (Bounds);
 
-         if not uTUI.Rectangles.Is_Empty (Bounds) then
-            uTUI.Implementation.Render_Planners.Initialize (Planner, Bounds);
+               if not uTUI.Rectangles.Is_Empty (Bounds) then
+                  Rendering_Active := True;
+                  uTUI.Implementation.Render_Planners.Initialize
+                    (Planner, Bounds);
+               end if;
+            end if;
 
-            declare
-               Area : uTUI.Rectangles.Rectangle;
-
-            begin
-               while uTUI.Implementation.Render_Planners.Next
-                       (Planner, Area)
-               loop
+            if Rendering_Active then
+               if uTUI.Implementation.Render_Planners.Next (Planner, Area) then
                   Frame.Clear;
                   Shell.Draw (Canvas);
                   uTUI.Implementation.ANSI_Output_Encoders.Encode
                     (Canvas.Buffer.all, Buffer, Last => Last);
-                  uTUI.Terminal.Output.Output
-                    (Buffer (Buffer'First .. Last));
-               end loop;
-            end;
+
+                  Output_Active := True;
+                  uTUI.Terminal.Input.Output
+                    (Buffer, Last, On_Terminal_Output_Callbacks.Create);
+
+               else
+                  Rendering_Active := False;
+               end if;
+            end if;
          end if;
 
-         if Done_Reasons (Terminal_Input) then
+         if Done_Reasons (Terminal_Input)
+           and then (Output_Active or else not Rendering_Active)
+         then
             A0B.Awaits.Suspend_Until_Callback (Await, Success);
 
             declare
                Reasons : Unsigned_32;
+               Events  : Wakeup_Reason_Set;
 
             begin
                Atomic.Unsigned_32.Exchange (Wakeup_Reasons, 0, Reasons);
-               Done_Reasons := @ and not To_Reason_Set (Reasons);
+               Events := To_Reason_Set (Reasons);
+               Done_Reasons := @ and not Events;
+
+               if Events (Terminal_Output) then
+                  Output_Active := False;
+               end if;
             end;
          end if;
       end loop;
