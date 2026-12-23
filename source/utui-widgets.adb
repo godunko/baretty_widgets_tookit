@@ -5,6 +5,7 @@
 --
 
 with uTUI.Styles;
+with uTUI.Widgets.Containers;
 
 package body uTUI.Widgets is
 
@@ -23,6 +24,15 @@ package body uTUI.Widgets is
           Left   => 0),
          (Background => uTUI.Styles.Blue, others => <>));
    end Draw;
+
+   ------------
+   -- Parent --
+   ------------
+
+   function Parent (Self : Widget'Class) return Container_Access is
+   begin
+      return Container_Access (Self.Internal_Aggregation_Parent);
+   end Parent;
 
    ------------
    -- Height --

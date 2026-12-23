@@ -7,8 +7,8 @@
 --  Root type for all widgets
 
 private with uTUI.Canvases;
-
-private with uTUI.Implementation.Views_Geometry;
+private with uTUI.Implementation.Views_Aggregation;
+limited with uTUI.Widgets.Containers;
 
 package uTUI.Widgets
   with Pure
@@ -18,17 +18,22 @@ is
 
    type Widget_Access is access all Widget'Class with Storage_Size => 0;
 
+   type Container_Access is access all uTUI.Widgets.Containers.Container'Class
+   with Storage_Size => 0;
+
+   function Parent (Self : Widget'Class) return Container_Access
+   with Inline;
+   --  Return the containing widget, or null when not attached.
+
    --  function Width (Self : Widget'Class) return uTUI.Column_Extent;
 
    --  function Height (Self : Widget'Class) return uTUI.Row_Extent;
 
 private
 
-   type Widget is
-     abstract limited new uTUI.Implementation.Views_Geometry.View_Geometry with
-   record
-      null;
-   end record;
+   type Widget is abstract limited
+     new uTUI.Implementation.Views_Aggregation.View_Aggregation
+       with null record;
 
    not overriding procedure Draw
      (Self   : in out Widget;
