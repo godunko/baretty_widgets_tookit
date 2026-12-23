@@ -6,21 +6,21 @@
 
 pragma Ada_2022;
 
-with uTUI.Application;
+with Application;
 
 procedure Driver is
 begin
-   uTUI.Application.Initialize;
+   Application.Initialize;
 
    begin
-      uTUI.Application.Run;
+      Application.Run;
 
    exception
       when others =>
-         uTUI.Application.Finalize;
+         Application.Finalize;
 
          raise;
    end;
 
-   uTUI.Application.Finalize;
+   Application.Finalize;
 end Driver;
