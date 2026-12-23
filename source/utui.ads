@@ -22,6 +22,11 @@ is
    subtype Natural_32 is Integer_32 range 0 .. Integer_32'Last;
    subtype Positive_32 is Natural_32 range 1 .. Natural_32'Last;
 
+   pragma Warnings
+     (Off,
+      "use clause for type ""Unsigned_32"" defined at line * has no effect");
+   subtype Unsigned_32 is A0B.Types.Unsigned_32; use type Unsigned_32;
+
    type Row_Coordinate is new Integer_32;
    type Row_Displacement is new Integer_32;
    subtype Row_Extent is Row_Displacement range 0 .. Row_Displacement'Last;

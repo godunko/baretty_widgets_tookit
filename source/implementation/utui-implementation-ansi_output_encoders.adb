@@ -39,9 +39,7 @@ package body uTUI.Implementation.ANSI_Output_Encoders is
       Encoded : in out uTUI.Code_Unit_Array;
       Last    : in out Natural_32)
    is
-      use type A0B.Types.Unsigned_32;
-
-      Code : constant A0B.Types.Unsigned_32 := A0B.Types.Unsigned_32 (Item);
+      Code : constant Unsigned_32 := Unsigned_32 (Item);
 
    begin
       if Code in 16#D800# .. 16#DFFF# then
@@ -79,9 +77,7 @@ package body uTUI.Implementation.ANSI_Output_Encoders is
       Encoded : in out uTUI.Code_Unit_Array;
       Last    : in out Natural_32)
    is
-      use type A0B.Types.Unsigned_32;
-
-      Aux : constant A0B.Types.Unsigned_32 := A0B.Types.Unsigned_32 (Item);
+      Aux : constant Unsigned_32 := Unsigned_32 (Item);
 
    begin
       if Aux > 9_999 then

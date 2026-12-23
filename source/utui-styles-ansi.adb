@@ -87,8 +87,6 @@ package body uTUI.Styles.ANSI is
       Last            : in out Natural_32;
       Parameter_Added : in out Boolean)
    is
-      use type A0B.Types.Unsigned_32;
-
       Aux : constant A0B.Types.Unsigned_32 := A0B.Types.Unsigned_32 (Item);
 
    begin

@@ -71,9 +71,7 @@ package body uTUI.Implementation.ANSI_Input_Parsers is
       -----------------------------------
 
       function Decode_Repeat_Count_Modifiers return Boolean is
-         use type A0B.Types.Unsigned_32;
-
-         Aux : A0B.Types.Unsigned_32;
+         Aux : Unsigned_32;
 
       begin
          if Self.State.Last_Parameter > 2 then
@@ -93,8 +91,7 @@ package body uTUI.Implementation.ANSI_Input_Parsers is
          --  set.
 
          if not Self.State.Parameters (2).Default then
-            Aux :=
-              A0B.Types.Unsigned_32 (Self.State.Parameters (2).Value) - 1;
+            Aux := Unsigned_32 (Self.State.Parameters (2).Value) - 1;
 
             if (Aux and (not 2#1111#)) /= 0 then
                return False;
@@ -616,7 +613,6 @@ package body uTUI.Implementation.ANSI_Input_Parsers is
      (Self  : in out ANSI_Input_Parser;
       Token : uTUI.Terminal.Input_Token)
    is
-      use type A0B.Types.Unsigned_32;
       use all type uTUI.Events.Modifier_Kind;
 
    begin
@@ -783,8 +779,7 @@ package body uTUI.Implementation.ANSI_Input_Parsers is
             when 16#C2# .. 16#DF# =>  --  Valid 2-byte sequence start
                Self.State :=
                  (Kind         => UTF8_Continuation,
-                  Code         =>
-                    A0B.Types.Unsigned_32 (Token.Code) and 16#1F#,
+                  Code         => Unsigned_32 (Token.Code) and 16#1F#,
                   Minimum_Code => 16#80#,
                   Remaining    => 1,
                   Alt          => True);
@@ -792,8 +787,7 @@ package body uTUI.Implementation.ANSI_Input_Parsers is
             when 16#E0# .. 16#EF# =>  --  Valid 3-byte sequence start
                Self.State :=
                  (Kind         => UTF8_Continuation,
-                  Code         =>
-                    A0B.Types.Unsigned_32 (Token.Code) and 16#0F#,
+                  Code         => Unsigned_32 (Token.Code) and 16#0F#,
                   Minimum_Code => 16#800#,
                   Remaining    => 2,
                   Alt          => True);
@@ -801,8 +795,7 @@ package body uTUI.Implementation.ANSI_Input_Parsers is
             when 16#F0# .. 16#F4# =>  --  Valid 4-byte sequence start
                Self.State :=
                  (Kind         => UTF8_Continuation,
-                  Code         =>
-                    A0B.Types.Unsigned_32 (Token.Code) and 16#07#,
+                  Code         => Unsigned_32 (Token.Code) and 16#07#,
                   Minimum_Code => 16#10000#,
                   Remaining    => 3,
                   Alt          => True);
@@ -825,10 +818,7 @@ package body uTUI.Implementation.ANSI_Input_Parsers is
 
    procedure Process_Initial
      (Self  : in out ANSI_Input_Parser;
-      Token : uTUI.Terminal.Input_Token)
-   is
-      use type A0B.Types.Unsigned_32;
-
+      Token : uTUI.Terminal.Input_Token) is
    begin
       if Token.Has_Code then
          case Token.Code is
@@ -898,8 +888,7 @@ package body uTUI.Implementation.ANSI_Input_Parsers is
             when 16#C2# .. 16#DF# =>  --  Valid 2-byte sequence start
                Self.State :=
                  (Kind         => UTF8_Continuation,
-                  Code         =>
-                    A0B.Types.Unsigned_32 (Token.Code) and 16#1F#,
+                  Code         => Unsigned_32 (Token.Code) and 16#1F#,
                   Minimum_Code => 16#80#,
                   Remaining    => 1,
                   Alt          => False);
@@ -907,8 +896,7 @@ package body uTUI.Implementation.ANSI_Input_Parsers is
             when 16#E0# .. 16#EF# =>  --  Valid 3-byte sequence start
                Self.State :=
                  (Kind         => UTF8_Continuation,
-                  Code         =>
-                    A0B.Types.Unsigned_32 (Token.Code) and 16#0F#,
+                  Code         => Unsigned_32 (Token.Code) and 16#0F#,
                   Minimum_Code => 16#800#,
                   Remaining    => 2,
                   Alt          => False);
@@ -916,8 +904,7 @@ package body uTUI.Implementation.ANSI_Input_Parsers is
             when 16#F0# .. 16#F4# =>  --  Valid 4-byte sequence start
                Self.State :=
                  (Kind         => UTF8_Continuation,
-                  Code         =>
-                    A0B.Types.Unsigned_32 (Token.Code) and 16#07#,
+                  Code         => Unsigned_32 (Token.Code) and 16#07#,
                   Minimum_Code => 16#10000#,
                   Remaining    => 3,
                   Alt          => False);
@@ -938,7 +925,6 @@ package body uTUI.Implementation.ANSI_Input_Parsers is
      (Self  : in out ANSI_Input_Parser;
       Token : uTUI.Terminal.Input_Token)
    is
-      use type A0B.Types.Unsigned_32;
       use all type uTUI.Events.Modifier_Kind;
 
    begin
@@ -983,7 +969,7 @@ package body uTUI.Implementation.ANSI_Input_Parsers is
             when 16#80# .. 16#BF# =>  --  UTF8 continuation bytes
                Self.State.Code :=
                  A0B.Types.Shift_Left (@, 6)
-                   or (A0B.Types.Unsigned_32 (Token.Code) and 16#3F#);
+                   or (Unsigned_32 (Token.Code) and 16#3F#);
                Self.State.Remaining := @ - 1;
 
                if Self.State.Remaining = 0 then
@@ -1015,8 +1001,7 @@ package body uTUI.Implementation.ANSI_Input_Parsers is
 
                Self.State :=
                  (Kind         => UTF8_Continuation,
-                  Code         =>
-                    A0B.Types.Unsigned_32 (Token.Code) and 16#1F#,
+                  Code         => Unsigned_32 (Token.Code) and 16#1F#,
                   Minimum_Code => 16#80#,
                   Remaining    => 1,
                   Alt          => False);
@@ -1026,8 +1011,7 @@ package body uTUI.Implementation.ANSI_Input_Parsers is
 
                Self.State :=
                  (Kind         => UTF8_Continuation,
-                  Code         =>
-                    A0B.Types.Unsigned_32 (Token.Code) and 16#0F#,
+                  Code         => Unsigned_32 (Token.Code) and 16#0F#,
                   Minimum_Code => 16#800#,
                   Remaining    => 2,
                   Alt          => False);
@@ -1037,8 +1021,7 @@ package body uTUI.Implementation.ANSI_Input_Parsers is
 
                Self.State :=
                  (Kind         => UTF8_Continuation,
-                  Code         =>
-                    A0B.Types.Unsigned_32 (Token.Code) and 16#07#,
+                  Code         => Unsigned_32 (Token.Code) and 16#07#,
                   Minimum_Code => 16#10000#,
                   Remaining    => 3,
                   Alt          => False);
