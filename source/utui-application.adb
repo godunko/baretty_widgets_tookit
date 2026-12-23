@@ -12,18 +12,18 @@ with uTUI.Cell_Buffers;
 with uTUI.Implementation.ANSI_Input_Parsers;
 with uTUI.Implementation.ANSI_Output_Encoders;
 with uTUI.Implementation.Render_Planners;
+with uTUI.Main_Windows;
 with uTUI.Rectangles;
 with uTUI.Shells;
 with uTUI.Terminal.Input;
 with uTUI.Terminal.Output;
-with uTUI.Widgets;
 
 package body uTUI.Application is
 
    Input_Parser : uTUI.Implementation.ANSI_Input_Parsers.ANSI_Input_Parser;
    Frame        : aliased uTUI.Cell_Buffers.Static_Cell_Buffer (256, 256, 256);
    Canvas       : uTUI.Canvases.Canvas (Frame'Access);
-   Root         : aliased uTUI.Widgets.Widget;
+   Root         : aliased uTUI.Main_Windows.Main_Window;
    Shell        : uTUI.Shells.Shell;
    Buffer       : uTUI.Code_Unit_Array (1 .. 4_096);
    Planner      : uTUI.Implementation.Render_Planners.Render_Planner

@@ -6,7 +6,7 @@
 
 --  Root type for all widgets
 
-with uTUI.Canvases;
+private with uTUI.Canvases;
 
 private with uTUI.Implementation.Views_Geometry;
 
@@ -14,7 +14,7 @@ package uTUI.Widgets
   with Pure
 is
 
-   type Widget is tagged limited private;
+   type Widget is abstract tagged limited private;
 
    type Widget_Access is access all Widget'Class with Storage_Size => 0;
 
@@ -25,7 +25,7 @@ is
 private
 
    type Widget is
-     limited new uTUI.Implementation.Views_Geometry.View_Geometry with
+     abstract limited new uTUI.Implementation.Views_Geometry.View_Geometry with
    record
       null;
    end record;
