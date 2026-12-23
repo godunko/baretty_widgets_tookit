@@ -7,6 +7,7 @@
 --  Root type for all widgets
 
 private with uTUI.Canvases;
+private with uTUI.Events;
 private with uTUI.Implementation.Views_Aggregation;
 private with uTUI.Rectangles;
 limited with uTUI.Widgets.Containers;
@@ -47,5 +48,9 @@ private
       Canvas : in out uTUI.Canvases.Canvas'Class);
 
    overriding procedure On_Bounds_Changed (Self : in out Widget) is null;
+
+   not overriding procedure On_Event
+     (Self  : in out Widget;
+      Event : uTUI.Events.Event) is null;
 
 end uTUI.Widgets;

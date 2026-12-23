@@ -21,7 +21,7 @@ package body uTUI.Widgets.Shells is
    begin
       case Event.Kind is
          when uTUI.Events.None | uTUI.Events.Char | uTUI.Events.Key =>
-            null;
+            Self.Root.On_Event (Event);
 
          when uTUI.Events.Response =>
             uTUI.Widgets.Internals.Set_Bounds
