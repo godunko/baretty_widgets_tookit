@@ -9,12 +9,12 @@ package uTUI.Terminal
 is
 
    type Input_Token is record
-      Code          : uTUI.Code_Unit;
-      Reserved_12_8 : A0B.Types.Reserved_5 := A0B.Types.Zero;
-      Has_Code      : Boolean;
-      Error         : Boolean;
-      Timeout       : Boolean;
-   end record with Size => 16;
+      Code          : uTUI.Code_Unit       := uTUI.Code_Unit'Last;
+      Reserved_12_8 : A0B.Types.Unsigned_5 := 0;
+      Has_Code      : Boolean              := False;
+      Error         : Boolean              := False;
+      Timeout       : Boolean              := False;
+   end record with Size => 16, Preelaborable_Initialization;
 
    for Input_Token use record
       Code          at 0 range 0 .. 7;
