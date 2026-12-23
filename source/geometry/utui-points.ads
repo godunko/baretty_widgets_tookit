@@ -19,9 +19,14 @@ is
 
    function "-" (Left : Point; Right : Point) return uTUI.Vectors.Vector;
 
+   function "+" (Left : Point; Right : uTUI.Vectors.Vector) return Point;
+
 private
 
    function "-" (Left : Point; Right : Point) return uTUI.Vectors.Vector
    is (Left.Row - Right.Row, Left.Column - Right.Column);
+
+   function "+" (Left : Point; Right : uTUI.Vectors.Vector) return Point
+   is (Left.Row + Right.Rows, Left.Column + Right.Columns);
 
 end uTUI.Points;
