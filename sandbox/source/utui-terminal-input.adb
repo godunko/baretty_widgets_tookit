@@ -7,6 +7,7 @@
 pragma Ada_2022;
 
 with Interfaces.C;
+with System;
 
 package body uTUI.Terminal.Input is
 
@@ -21,13 +22,20 @@ package body uTUI.Terminal.Input is
    procedure terminal_shutdown
      with Import, Convention => C, External_Name => "terminal_shutdown";
 
-   procedure terminal_input_poll
-     (Code     : out uTUI.Code_Unit;
-      Timeout  : out Interfaces.C.C_bool;
-      Shutdown : in out Interfaces.C.C_bool)
-     with Import, Convention => C, External_Name => "terminal_input_poll";
+   procedure terminal_io_poll
+     (Code            : out uTUI.Code_Unit;
+      Has_Code        : out Interfaces.C.C_bool;
+      Timeout         : out Interfaces.C.C_bool;
+      Shutdown        : out Interfaces.C.C_bool;
+      Output_Finished : out Interfaces.C.C_bool)
+     with Import, Convention => C, External_Name => "terminal_io_poll";
 
-   Input_Callback : A0B.Callbacks.Callback;
+   procedure terminal_output
+     (Buffer : System.Address; Length : Interfaces.C.size_t)
+     with Import, Convention => C, External_Name => "terminal_output";
+
+   Input_Callback  : A0B.Callbacks.Callback;
+   Output_Callback : A0B.Callbacks.Callback;
 
    type Token_Index is mod 16;
 
@@ -81,31 +89,57 @@ package body uTUI.Terminal.Input is
    task body Input_Task is
       use type Interfaces.C.C_bool;
 
-      Shutdown : Interfaces.C.C_bool := Interfaces.C.False;
-      Timeout  : Interfaces.C.C_bool;
-      Code     : uTUI.Code_Unit;
+      Shutdown        : Interfaces.C.C_bool := Interfaces.C.False;
+      Has_Code        : Interfaces.C.C_bool;
+      Timeout         : Interfaces.C.C_bool;
+      Output_Finished : Interfaces.C.C_bool;
+      Code            : uTUI.Code_Unit;
 
    begin
       terminal_initialize;
 
       loop
-         terminal_input_poll
-           (Code => Code, Timeout => Timeout, Shutdown => Shutdown);
+         terminal_io_poll
+           (Code            => Code,
+            Has_Code        => Has_Code,
+            Timeout         => Timeout,
+            Shutdown        => Shutdown,
+            Output_Finished => Output_Finished);
 
          exit when Shutdown;
 
-         Queue.Put
-           ((Code     => Code,
-             Has_Code => True,
-             Error    => False,
-             Timeout  => Boolean (Timeout),
-             others   => <>));
+         if Output_Finished then
+            A0B.Callbacks.Emit (Output_Callback);
+         end if;
 
-         A0B.Callbacks.Emit (Input_Callback);
+         if Has_Code then
+            Queue.Put
+              ((Code     => Code,
+                Has_Code => True,
+                Error    => False,
+                Timeout  => Boolean (Timeout),
+                others   => <>));
+
+            A0B.Callbacks.Emit (Input_Callback);
+         end if;
       end loop;
 
       terminal_finalize;
    end Input_Task;
+
+   ------------
+   -- Output --
+   ------------
+
+   procedure Output
+     (Buffer      : aliased Code_Unit_Array;
+      Last        : Natural_32;
+      On_Finished : A0B.Callbacks.Callback) is
+   begin
+      Output_Callback := On_Finished;
+      terminal_output
+        (Buffer'Address, Interfaces.C.size_t (Last - Buffer'First + 1));
+   end Output;
 
    -----------
    -- Queue --

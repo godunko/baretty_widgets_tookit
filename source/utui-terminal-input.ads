@@ -14,4 +14,9 @@ package uTUI.Terminal.Input is
 
    function Get return Input_Token;
 
+   procedure Output
+     (Buffer      : aliased Code_Unit_Array;
+      Last        : Natural_32;
+      On_Finished : A0B.Callbacks.Callback);
+
 end uTUI.Terminal.Input;
