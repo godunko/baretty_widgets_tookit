@@ -8,6 +8,7 @@
 
 private with uTUI.Canvases;
 private with uTUI.Implementation.Views_Aggregation;
+private with uTUI.Rectangles;
 limited with uTUI.Widgets.Containers;
 
 package uTUI.Widgets
@@ -34,6 +35,12 @@ private
    type Widget is abstract limited
      new uTUI.Implementation.Views_Aggregation.View_Aggregation
        with null record;
+
+   not overriding procedure Query_Draw
+     (Self   : in out Widget;
+      Bounds : out uTUI.Rectangles.Rectangle);
+   --  Request the bounds of the shell for drawing purposes. Empty rectangle
+   --  means that redraw is not needed.
 
    not overriding procedure Draw
      (Self   : in out Widget;

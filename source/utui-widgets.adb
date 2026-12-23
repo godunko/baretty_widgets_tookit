@@ -34,6 +34,17 @@ package body uTUI.Widgets is
       return Container_Access (Self.Internal_Aggregation_Parent);
    end Parent;
 
+   ----------------
+   -- Query_Draw --
+   ----------------
+
+   not overriding procedure Query_Draw
+     (Self   : in out Widget;
+      Bounds : out uTUI.Rectangles.Rectangle) is
+   begin
+      Bounds := (others => <>);
+   end Query_Draw;
+
    ------------
    -- Height --
    ------------

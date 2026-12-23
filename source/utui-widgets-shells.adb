@@ -41,9 +41,11 @@ package body uTUI.Widgets.Shells is
    not overriding procedure Draw
      (Self : in out Shell; Canvas : in out uTUI.Canvases.Canvas'Class) is
    begin
-      if Self.State /= Redraw then
+      if Self.State not in Redraw | Normal then
          return;
       end if;
+
+      Self.State := Normal;
 
       if Self.Root /= null then
          Self.Root.Draw (Canvas);
@@ -82,6 +84,9 @@ package body uTUI.Widgets.Shells is
          Bounds :=
            uTUI.Implementation.Views_Geometry.Internals.Get_Bounds
              (Self.Root.all);
+
+      elsif Self.State = Normal then
+         Self.Root.Query_Draw (Bounds);
 
       else
          Bounds := (others => <>);
