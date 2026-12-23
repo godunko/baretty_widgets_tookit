@@ -12,9 +12,8 @@
 
 with uTUI.Canvases;
 with uTUI.Events;
-with uTUI.Widgets;
 
-package uTUI.Shells
+package uTUI.Widgets.Shells
   with Pure
 is
 
@@ -57,4 +56,4 @@ private
       State : State_Kind := Initial;
    end record;
 
-end uTUI.Shells;
+end uTUI.Widgets.Shells;

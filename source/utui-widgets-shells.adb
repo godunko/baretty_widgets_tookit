@@ -9,7 +9,7 @@ with uTUI.Points;
 with uTUI.Rectangles;
 with uTUI.Widgets.Internals;
 
-package body uTUI.Shells is
+package body uTUI.Widgets.Shells is
 
    --------------------
    -- Dispatch_Event --
@@ -39,10 +39,7 @@ package body uTUI.Shells is
    ----------
 
    not overriding procedure Draw
-     (Self : in out Shell; Canvas : in out uTUI.Canvases.Canvas'Class)
-   is
-      use type uTUI.Widgets.Widget_Access;
-
+     (Self : in out Shell; Canvas : in out uTUI.Canvases.Canvas'Class) is
    begin
       if Self.State /= Normal then
          return;
@@ -84,4 +81,4 @@ package body uTUI.Shells is
       Self.Root := Root;
    end Set_Root;
 
-end uTUI.Shells;
+end uTUI.Widgets.Shells;
