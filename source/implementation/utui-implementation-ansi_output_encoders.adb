@@ -135,9 +135,9 @@ package body uTUI.Implementation.ANSI_Output_Encoders is
       Last     : in out Natural_32) is
    begin
       Encode_CSI_Control_Sequence_Introducer (Encoded, Last);
-      Encode (Natural_32 (Position.Row), Encoded, Last);
+      Encode (Natural_32 (Position.Row) + 1, Encoded, Last);
       Append (SEMICOLON_0311, Encoded, Last);
-      Encode (Natural_32 (Position.Column), Encoded, Last);
+      Encode (Natural_32 (Position.Column) + 1, Encoded, Last);
       Append (LATIN_CAPITAL_LETTER_H_0408, Encoded, Last);
    end Encode_CUP_Cursor_Position;
 

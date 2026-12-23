@@ -76,7 +76,7 @@ package body uTUI.Application is
                Last := Buffer'First - 1;
                uTUI.Implementation.ANSI_Output_Encoders
                  .Encode_CUP_Cursor_Position
-                    ((9_999, 9_999), Buffer, Last => Last);
+                    ((9_998, 9_998), Buffer, Last => Last);
                uTUI.Implementation.ANSI_Output_Encoders
                  .Encode_DSR_Device_Status_Report
                     (6, Buffer, Last => Last);
