@@ -13,9 +13,10 @@ package body uTUI.Widgets is
    ----------
 
    not overriding procedure Draw
-     (Self : in out Widget; C : in out uTUI.Canvases.Canvas'Class) is
+     (Self   : in out Widget;
+      Canvas : in out uTUI.Canvases.Canvas'Class) is
    begin
-      C.Fill
+      Canvas.Fill
         ((Top    => 0,
           Right  => 0 + Self.Width,
           Bottom => 0 + Self.Height,

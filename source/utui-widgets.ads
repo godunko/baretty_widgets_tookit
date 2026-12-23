@@ -18,11 +18,6 @@ is
 
    type Widget_Access is access all Widget'Class with Storage_Size => 0;
 
-   not overriding procedure Draw
-     (Self : in out Widget; C : in out uTUI.Canvases.Canvas'Class);
-
-   procedure On_Bounds_Changed (Self : in out Widget) is null;
-
    --  function Width (Self : Widget'Class) return uTUI.Column_Extent;
 
    --  function Height (Self : Widget'Class) return uTUI.Row_Extent;
@@ -34,5 +29,11 @@ private
    record
       null;
    end record;
+
+   not overriding procedure Draw
+     (Self   : in out Widget;
+      Canvas : in out uTUI.Canvases.Canvas'Class);
+
+   overriding procedure On_Bounds_Changed (Self : in out Widget) is null;
 
 end uTUI.Widgets;
