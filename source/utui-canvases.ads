@@ -5,13 +5,16 @@
 --
 
 --  Interface for drawing operations
+--
+--  TODO: Text drawing should be refactored out into Text_Layouts.
 
 with uTUI.Cell_Buffers;
+with uTUI.Points;
 with uTUI.Rectangles;
 with uTUI.Styles;
 
 package uTUI.Canvases
-  with Pure  --  , No_Elaboration_Code_All
+  with Pure
 is
 
    type Canvas (Buffer : not null access uTUI.Cell_Buffers.Static_Cell_Buffer)
@@ -22,9 +25,22 @@ is
       Area  : uTUI.Rectangles.Rectangle;
       Style : uTUI.Styles.Style);
 
+   not overriding procedure Start_Text
+     (Self     : in out Canvas;
+      Position : uTUI.Points.Point;
+      Style    : uTUI.Styles.Style);
+
+   not overriding procedure Put
+     (Self      : in out Canvas;
+      Character : uTUI.Code_Point);
+
 private
 
    type Canvas (Buffer : not null access uTUI.Cell_Buffers.Static_Cell_Buffer)
-     is tagged limited null record;
+     is tagged limited
+   record
+      Text_Position : uTUI.Points.Point;
+      Text_Style    : uTUI.Styles.Style;
+   end record;
 
 end uTUI.Canvases;

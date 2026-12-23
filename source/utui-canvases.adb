@@ -4,7 +4,7 @@
 --  SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 --
 
-with uTUI.Points;
+pragma Ada_2022;
 
 package body uTUI.Canvases is
 
@@ -99,5 +99,37 @@ package body uTUI.Canvases is
          end loop;
       end loop;
    end Fill;
+
+   ---------
+   -- Put --
+   ---------
+
+   not overriding procedure Put
+     (Self      : in out Canvas;
+      Character : uTUI.Code_Point)
+   is
+      use type uTUI.Points.Point;
+
+      Cell : uTUI.Cell_Buffers.Cell;
+
+   begin
+      Cell := uTUI.Cell_Buffers.Get (Self.Buffer.all, Self.Text_Position);
+      Cell.Code := Character;
+      uTUI.Cell_Buffers.Set (Self.Buffer.all, Self.Text_Position, Cell);
+      Self.Text_Position := @ + (0, 1);
+   end Put;
+
+   ----------------
+   -- Start_Text --
+   ----------------
+
+   not overriding procedure Start_Text
+     (Self     : in out Canvas;
+      Position : uTUI.Points.Point;
+      Style    : uTUI.Styles.Style) is
+   begin
+      Self.Text_Position := Position;
+      Self.Text_Style    := Style;
+   end Start_Text;
 
 end uTUI.Canvases;
