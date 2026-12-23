@@ -64,6 +64,10 @@ package body uTUI.Canvases is
       if Style.Background /= uTUI.Styles.Inherited then
          Cell.Style.Background := Style.Background;
       end if;
+
+      if Style.Fill in Code_Point then
+         Cell.Code := Style.Fill;
+      end if;
    end Blend;
 
    ----------
@@ -91,7 +95,6 @@ package body uTUI.Canvases is
             Position := (Row, Column);
             Cell     := uTUI.Cell_Buffers.Get (Self.Buffer.all, Position);
             Blend (Cell, Style);
-            Cell.Code := 16#20#;  --  SPACE
             uTUI.Cell_Buffers.Set (Self.Buffer.all, Position, Cell);
          end loop;
       end loop;

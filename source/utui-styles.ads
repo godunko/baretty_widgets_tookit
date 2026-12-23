@@ -60,21 +60,23 @@ is
       Strikethrough  : Boolean_Optional     := Inherited;
       Foreground     : Color_Optional       := Inherited;
       Background     : Color_Optional       := Inherited;
-      Reserved_26_31 : A0B.Types.Reserved_6 := A0B.Types.Zero;
-   end record with Size => 32;
+      Fill           : Code_Point'Base      := Code_Point'Base'Last;
+      Reserved_47_47 : A0B.Types.Reserved_1 := A0B.Types.Zero;
+   end record with Size => 48;
 
    for Style use record
-      Bold           at 0 range 0 .. 1;
-      Dim            at 0 range 2 .. 3;
-      Italic         at 0 range 4 .. 5;
-      Underline      at 0 range 6 .. 7;
-      Blink          at 0 range 8 .. 9;
-      Inverse        at 0 range 10 .. 11;
-      Hidden         at 0 range 12 .. 13;
-      Strikethrough  at 0 range 14 .. 15;
-      Foreground     at 0 range 16 .. 20;
-      Background     at 0 range 21 .. 25;
-      Reserved_26_31 at 0 range 26 .. 31;
+      Fill           at 0 range 0 .. 20;
+      Bold           at 0 range 21 .. 22;
+      Dim            at 0 range 23 .. 24;
+      Italic         at 0 range 25 .. 26;
+      Underline      at 0 range 27 .. 28;
+      Blink          at 0 range 29 .. 30;
+      Inverse        at 0 range 31 .. 32;
+      Hidden         at 0 range 33 .. 34;
+      Strikethrough  at 0 range 35 .. 36;
+      Foreground     at 0 range 37 .. 41;
+      Background     at 0 range 42 .. 46;
+      Reserved_47_47 at 0 range 47 .. 47;
    end record;
 
    type Cell_Style is record
