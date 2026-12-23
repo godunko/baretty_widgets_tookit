@@ -6,6 +6,8 @@
 
 --  uTUI application entry points
 
+with uTUI.Widgets;
+
 package uTUI.Application is
 
    procedure Initialize;
@@ -13,5 +15,7 @@ package uTUI.Application is
    procedure Run;
 
    procedure Finalize;
+
+   procedure Set_Root (Root : not null uTUI.Widgets.Widget_Access);
 
 end uTUI.Application;
