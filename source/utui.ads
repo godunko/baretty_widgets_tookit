@@ -159,11 +159,14 @@ is
      (Left  : Column_Coordinate;
       Right : Column_Displacement) return Column_Coordinate;
 
-   type Code_Point is new A0B.Types.Unsigned_32 range 0 .. 16#10_FFFF#;
+   type Code_Point is
+     new A0B.Types.Enumerable.Enumerable_21 range 0 .. 16#10_FFFF#;
 
    type Code_Unit is new A0B.Types.Enumerable.Enumerable_8;
 
    type Code_Unit_Array is array (Positive_32 range <>) of Code_Unit;
+
+   LIGHT_SHADE : constant Code_Point := 16#2591#;
 
 private
 
