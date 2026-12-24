@@ -9,6 +9,55 @@ with uTUI.Widgets.Containers;
 
 package body uTUI.Widgets is
 
+   -------------------------
+   -- Dispatch_Code_Point --
+   -------------------------
+
+   function Dispatch_Code_Point
+     (Self       : in out Widget'Class;
+      Code_Point : uTUI.Code_Point) return Boolean
+   is
+      Focus : constant Widget_Access := Self.Focus;
+
+   begin
+      if Focus = null then
+         return Self.On_Code_Point_Target (Code_Point);
+      end if;
+
+      if Dispatch_Code_Point (Focus.all, Code_Point) then
+         return True;
+      end if;
+
+      return False;
+   end Dispatch_Code_Point;
+
+   ------------------
+   -- Dispatch_Key --
+   ------------------
+
+   function Dispatch_Key
+     (Self      : in out Widget'Class;
+      Key       : uTUI.Events.Key_Kind;
+      Modifiers : uTUI.Events.Modifier_Set) return Boolean
+   is
+      Focus : constant Widget_Access := Self.Focus;
+
+   begin
+      if Focus = null then
+         return Self.On_Key_Target (Key, Modifiers);
+      end if;
+
+      if Self.On_Key_Preview (Key, Modifiers) then
+         return True;
+      end if;
+
+      if Dispatch_Key (Focus.all, Key, Modifiers) then
+         return True;
+      end if;
+
+      return Self.On_Key_Bubble (Key, Modifiers);
+   end Dispatch_Key;
+
    ----------
    -- Draw --
    ----------

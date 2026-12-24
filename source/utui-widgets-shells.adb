@@ -17,11 +17,20 @@ package body uTUI.Widgets.Shells is
 
    not overriding procedure Dispatch_Event
      (Self  : in out Shell;
-      Event : uTUI.Events.Event) is
+      Event : uTUI.Events.Event)
+   is
+      Done : Boolean with Unreferenced;
+
    begin
       case Event.Kind is
-         when uTUI.Events.None | uTUI.Events.Char | uTUI.Events.Key =>
-            Self.Root.On_Event (Event);
+         when uTUI.Events.None =>
+            null;
+
+         when uTUI.Events.Char =>
+            Done := Self.Root.On_Code_Point_Target (Event.Char);
+
+         when uTUI.Events.Key =>
+            Done := Self.Root.Dispatch_Key (Event.Key, Event.Modifiers);
 
          when uTUI.Events.Response =>
             uTUI.Widgets.Internals.Set_Bounds

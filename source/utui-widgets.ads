@@ -35,7 +35,9 @@ private
 
    type Widget is abstract limited
      new uTUI.Implementation.Views_Aggregation.View_Aggregation
-       with null record;
+   with record
+      Focus : Widget_Access;
+   end record;
 
    not overriding procedure Query_Draw
      (Self   : in out Widget;
@@ -49,8 +51,32 @@ private
 
    overriding procedure On_Bounds_Changed (Self : in out Widget) is null;
 
-   not overriding procedure On_Event
-     (Self  : in out Widget;
-      Event : uTUI.Events.Event) is null;
+   not overriding function On_Key_Preview
+     (Self      : in out Widget;
+      Key       : uTUI.Events.Key_Kind;
+      Modifiers : uTUI.Events.Modifier_Set) return Boolean is (False);
+
+   not overriding function On_Key_Target
+     (Self      : in out Widget;
+      Key       : uTUI.Events.Key_Kind;
+      Modifiers : uTUI.Events.Modifier_Set) return Boolean is (False);
+
+   not overriding function On_Key_Bubble
+     (Self      : in out Widget;
+      Key       : uTUI.Events.Key_Kind;
+      Modifiers : uTUI.Events.Modifier_Set) return Boolean is (False);
+
+   not overriding function On_Code_Point_Target
+     (Self       : in out Widget;
+      Code_Point : uTUI.Code_Point) return Boolean is (False);
+
+   function Dispatch_Key
+     (Self      : in out Widget'Class;
+      Key       : uTUI.Events.Key_Kind;
+      Modifiers : uTUI.Events.Modifier_Set) return Boolean;
+
+   function Dispatch_Code_Point
+     (Self       : in out Widget'Class;
+      Code_Point : uTUI.Code_Point) return Boolean;
 
 end uTUI.Widgets;
