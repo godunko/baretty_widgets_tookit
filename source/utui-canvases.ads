@@ -11,6 +11,7 @@
 with uTUI.Cell_Buffers;
 with uTUI.Points;
 with uTUI.Rectangles;
+with uTUI.Strings;
 with uTUI.Styles;
 
 package uTUI.Canvases
@@ -33,6 +34,10 @@ is
    not overriding procedure Put
      (Self      : in out Canvas;
       Character : uTUI.Code_Point);
+
+   not overriding procedure Put
+     (Self : in out Canvas;
+      Text : uTUI.Strings.String_Literal_View);
 
 private
 

@@ -119,6 +119,19 @@ package body uTUI.Canvases is
       Self.Text_Position := @ + (0, 1);
    end Put;
 
+   ---------
+   -- Put --
+   ---------
+
+   not overriding procedure Put
+     (Self : in out Canvas;
+      Text : uTUI.Strings.String_Literal_View) is
+   begin
+      for C of Text loop
+         Put (Self, C);
+      end loop;
+   end Put;
+
    ----------------
    -- Start_Text --
    ----------------
