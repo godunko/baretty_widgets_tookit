@@ -13,10 +13,10 @@ package body uTUI.Cell_Buffers is
       Position : uTUI.Points.Point) return Natural_32;
 
    ------------------
-   -- Durty_Bounds --
+   -- Dirty_Bounds --
    ------------------
 
-   function Durty_Bounds
+   function Dirty_Bounds
      (Self : Static_Cell_Buffer) return uTUI.Rectangles.Rectangle
    is
       Found_Row    : Boolean := False;
@@ -24,8 +24,8 @@ package body uTUI.Cell_Buffers is
 
    begin
       return Result : uTUI.Rectangles.Rectangle := (0, 0, 0, 0) do
-         for Row in Self.Durty_Rows'Range loop
-            if Self.Durty_Rows (Row) then
+         for Row in Self.Dirty_Rows'Range loop
+            if Self.Dirty_Rows (Row) then
                if not Found_Row then
                   Result.Top := Self.Bounds.Top + Row;
                   Found_Row := True;
@@ -35,8 +35,8 @@ package body uTUI.Cell_Buffers is
             end if;
          end loop;
 
-         for Column in Self.Durty_Columns'Range loop
-            if Self.Durty_Columns (Column) then
+         for Column in Self.Dirty_Columns'Range loop
+            if Self.Dirty_Columns (Column) then
                if not Found_Column then
                   Result.Left := Self.Bounds.Left + Column;
                   Found_Column := True;
@@ -50,7 +50,7 @@ package body uTUI.Cell_Buffers is
             Result := (0, 0, 0, 0);
          end if;
       end return;
-   end Durty_Bounds;
+   end Dirty_Bounds;
 
    -----------
    -- Clear --
@@ -59,8 +59,8 @@ package body uTUI.Cell_Buffers is
    procedure Clear (Self : in out Static_Cell_Buffer) is
    begin
       Self.Cells         := (others => <>);
-      Self.Durty_Rows    := (others => False);
-      Self.Durty_Columns := (others => False);
+      Self.Dirty_Rows    := (others => False);
+      Self.Dirty_Columns := (others => False);
    end Clear;
 
    ---------
@@ -179,8 +179,8 @@ package body uTUI.Cell_Buffers is
       if uTUI.Rectangles.Contains (Self.Bounds, Position) then
          Indices (Self, Position, Cell, Row, Column);
          Self.Cells (Cell)           := Value;
-         Self.Durty_Rows (Row)       := True;
-         Self.Durty_Columns (Column) := True;
+         Self.Dirty_Rows (Row)       := True;
+         Self.Dirty_Columns (Column) := True;
       end if;
    end Set;
 

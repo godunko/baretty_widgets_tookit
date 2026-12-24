@@ -161,7 +161,7 @@ package body uTUI.Implementation.ANSI_Output_Encoders is
       Last    : out Natural_32)
    is
       Bounds : constant uTUI.Rectangles.Rectangle :=
-        uTUI.Cell_Buffers.Durty_Bounds (Cells);
+        uTUI.Cell_Buffers.Dirty_Bounds (Cells);
       Origin : constant uTUI.Points.Point :=
         uTUI.Cell_Buffers.Get_Origin (Cells);
       Style  : uTUI.Styles.Cell_Style :=
