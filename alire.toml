@@ -3,7 +3,7 @@ description = "BareTTY: Widgets Toolkit"
 website = "https://github.com/godunko/baretty_widgets_toolkit"
 version = "0.1.0-dev"
 long-description = """
-BareTTY: Widgets Toolkit for Text User Interface library for microcontrollers
+BareTTY: Widgets Toolkit for Text User Interface on Microcontrollers
 """
 
 authors = ["Vadim Godunko"]
@@ -19,7 +19,7 @@ generate_gpr = true
 generate_c = false
 
 [[depends-on]]
-utui_core = "*"
+baretty_core = "*"
 
 [[pins]]
-utui_core = { path = "../bretty_core" }
+baretty_core = { path = "../baretty_core" }
