@@ -10,6 +10,7 @@
 --  pragma Restrictions (No_Elaboration_Code);
 
 limited with uTUI.Widgets.Containers;
+limited with uTUI.Widgets.Shells;
 
 package uTUI.Types
   with Pure
@@ -19,6 +20,9 @@ is
    with Storage_Size => 0;
 
    type Container_Access is access all uTUI.Widgets.Containers.Container'Class
+   with Storage_Size => 0;
+
+   type Shell_Access is access all uTUI.Widgets.Shells.Shell'Class
    with Storage_Size => 0;
 
 end uTUI.Types;

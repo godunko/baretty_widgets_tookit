@@ -4,6 +4,7 @@
 --  SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 --
 
+with uTUI.Points;
 with uTUI.Styles;
 
 pragma Warnings (Off, "unit ""uTUI.Widgets.Containers"" is not referenced");
@@ -66,7 +67,7 @@ package body uTUI.Widgets is
    -- Draw --
    ----------
 
-   not overriding procedure Draw
+   overriding procedure Draw
      (Self   : in out Widget;
       Canvas : in out uTUI.Canvases.Canvas'Class) is
    begin
@@ -79,15 +80,14 @@ package body uTUI.Widgets is
    end Draw;
 
    ----------------
-   -- Query_Draw --
+   -- Invalidate --
    ----------------
 
-   not overriding procedure Query_Draw
-     (Self   : in out Widget;
-      Bounds : out uTUI.Rectangles.Rectangle) is
+   procedure Invalidate (Self : in out Widget'Class) is
    begin
-      Bounds := (others => <>);
-   end Query_Draw;
+      Self.Invalidate
+        (uTUI.Rectangles.Construct (uTUI.Points.Point'(0, 0), Self.Extent));
+   end Invalidate;
 
    ------------
    -- Height --

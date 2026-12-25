@@ -26,9 +26,13 @@ is
 
 private
 
+   use type uTUI.Types.Container_Access;
+   use type uTUI.Types.Shell_Access;
+
    type View_Aggregation is abstract limited
      new Views_Geometry.View_Geometry with
    record
+      Shell    : uTUI.Types.Shell_Access     := null;
       Parent   : uTUI.Types.Container_Access := null;
       Previous : View_Access                 := null;
       Next     : View_Access                 := null;
@@ -39,5 +43,19 @@ private
    function Internal_Aggregation_Parent
      (Self : View_Aggregation'Class) return uTUI.Types.Container_Access
    is (Self.Parent);
+
+   function Get_Shell
+     (Self : View_Aggregation'Class) return uTUI.Types.Shell_Access
+   is (Self.Shell);
+
+   procedure Set_Shell
+     (Self  : in out View_Aggregation'Class;
+      Shell : uTUI.Types.Shell_Access)
+   with Pre =>
+     (Shell /= null and Self.Parent = null) or Shell = null;
+
+   --  procedure Attach
+   --    (Shell : not null uTUI.Types.Shell_Access;
+   --     View  : not null View_Access);
 
 end uTUI.Implementation.Views_Aggregation;

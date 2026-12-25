@@ -8,6 +8,8 @@
 --  view geometry from the public interface. Only containers and shells are
 --  expected to update it.
 
+with uTUI.Extents;
+private with uTUI.Points;
 with uTUI.Rectangles;
 
 package uTUI.Implementation.Views_Geometry
@@ -24,6 +26,10 @@ is
    with Inline;
    --  Returns the height of the view.
 
+   function Extent (Self : View_Geometry'Class) return uTUI.Extents.Extent
+   with Inline;
+   --  Returns the extent of the view.
+
    not overriding procedure On_Bounds_Changed
      (View : in out View_Geometry) is abstract;
    --  Called when the bounds of the view have changed.
@@ -33,5 +39,8 @@ private
    type View_Geometry is abstract tagged limited record
       Bounds : uTUI.Rectangles.Rectangle;
    end record;
+
+   function Origin (Self : View_Geometry'Class) return uTUI.Points.Point
+   is ((Self.Bounds.Top, Self.Bounds.Left));
 
 end uTUI.Implementation.Views_Geometry;

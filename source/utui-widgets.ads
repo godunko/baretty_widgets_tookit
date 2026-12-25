@@ -8,7 +8,7 @@
 
 private with uTUI.Canvases;
 private with uTUI.Events;
-private with uTUI.Implementation.Views_Aggregation;
+private with uTUI.Implementation.Views_Rendering;
 private with uTUI.Rectangles;
 with uTUI.Types;
 
@@ -33,18 +33,15 @@ private
    use type Widget_Access;
 
    type Widget is abstract limited
-     new uTUI.Implementation.Views_Aggregation.View_Aggregation
+     new uTUI.Implementation.Views_Rendering.View_Renderable
    with record
       Focus : Widget_Access;
    end record;
 
-   not overriding procedure Query_Draw
-     (Self   : in out Widget;
-      Bounds : out uTUI.Rectangles.Rectangle);
-   --  Request the bounds of the shell for drawing purposes. Empty rectangle
-   --  means that redraw is not needed.
+   procedure Invalidate (Self : in out Widget'Class);
+   --  Invalidate the whole area of the widget.
 
-   not overriding procedure Draw
+   overriding procedure Draw
      (Self   : in out Widget;
       Canvas : in out uTUI.Canvases.Canvas'Class);
 

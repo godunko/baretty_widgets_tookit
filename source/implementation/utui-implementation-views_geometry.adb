@@ -7,6 +7,15 @@
 package body uTUI.Implementation.Views_Geometry is
 
    ------------
+   -- Extent --
+   ------------
+
+   function Extent (Self : View_Geometry'Class) return uTUI.Extents.Extent is
+   begin
+      return (Self.Height, Self.Width);
+   end Extent;
+
+   ------------
    -- Height --
    ------------
 

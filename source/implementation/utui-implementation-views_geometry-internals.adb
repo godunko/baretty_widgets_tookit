@@ -18,6 +18,30 @@ package body uTUI.Implementation.Views_Geometry.Internals is
       return View.Bounds;
    end Get_Bounds;
 
+   ----------------------
+   -- Get_Displacement --
+   ----------------------
+
+   function Get_Displacement
+     (View : View_Geometry'Class) return uTUI.Vectors.Vector is
+   begin
+      return
+        (uTUI.Row_Displacement (View.Bounds.Top),
+         uTUI.Column_Displacement (View.Bounds.Left));
+   end Get_Displacement;
+
+   ----------------
+   -- Get_Extent --
+   ----------------
+
+   function Get_Extent
+     (View : View_Geometry'Class) return uTUI.Extents.Extent is
+   begin
+      return
+        (View.Bounds.Bottom - View.Bounds.Top,
+         View.Bounds.Right - View.Bounds.Left);
+   end Get_Extent;
+
    ----------------
    -- Set_Bounds --
    ----------------

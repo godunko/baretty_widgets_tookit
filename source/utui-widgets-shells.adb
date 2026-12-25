@@ -33,12 +33,12 @@ package body uTUI.Widgets.Shells is
             Done := Self.Root.Dispatch_Key (Event.Key, Event.Modifiers);
 
          when uTUI.Events.Response =>
-            uTUI.Widgets.Internals.Set_Bounds
-              (Self.Root.all,
+            Self.Viewport :=
                uTUI.Rectangles.Construct
                  (uTUI.Points.Point'(0, 0),
                   uTUI.Extents.Extent'
-                    (Event.Response.Row, Event.Response.Column)));
+                    (Event.Response.Row, Event.Response.Column));
+            uTUI.Widgets.Internals.Set_Bounds (Self.Root.all, Self.Viewport);
             Self.State := Redraw;
       end case;
    end Dispatch_Event;
@@ -60,6 +60,19 @@ package body uTUI.Widgets.Shells is
          Self.Root.Draw (Canvas);
       end if;
    end Draw;
+
+   ----------------
+   -- Invalidate --
+   ----------------
+
+   procedure Invalidate
+     (Self : in out Shell'Class;
+      Area : uTUI.Rectangles.Rectangle) is
+   begin
+      uTUI.Rectangles.Union
+        (Self.Damaged,
+         uTUI.Rectangles.Intersection (Area, Self.Viewport));
+   end Invalidate;
 
    ------------------
    -- Need_Request --
@@ -90,12 +103,12 @@ package body uTUI.Widgets.Shells is
      (Self : in out Shell; Bounds : out uTUI.Rectangles.Rectangle) is
    begin
       if Self.State = Redraw then
-         Bounds :=
-           uTUI.Implementation.Views_Geometry.Internals.Get_Bounds
-             (Self.Root.all);
+         Bounds       := Self.Viewport;
+         Self.Damaged := (others => <>);
 
       elsif Self.State = Normal then
-         Self.Root.Query_Draw (Bounds);
+         Bounds       := Self.Damaged;
+         Self.Damaged := (others => <>);
 
       else
          Bounds := (others => <>);

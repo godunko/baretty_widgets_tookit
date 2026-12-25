@@ -7,6 +7,8 @@
 --  Internal subprograms for managing view aggregation, intended for use only
 --  by containers.
 
+with uTUI.Types;
+
 package uTUI.Implementation.Views_Aggregation.Internals
   with Pure, Elaborate_Body
 is
@@ -30,5 +32,25 @@ is
    --  function Would_Not_Create_Cycle
    --    (Self  : in out View_Aggregation'Class;
    --     Child : not null View_Access) return Boolean;
+
+   function Get_Shell
+     (Self : View_Aggregation'Class) return uTUI.Types.Shell_Access
+   with Inline;
+
+   procedure Set_Shell
+     (Self  : in out View_Aggregation'Class;
+      Shell : uTUI.Types.Shell_Access)
+   with Inline;
+
+private
+
+   function Get_Shell
+     (Self : View_Aggregation'Class) return uTUI.Types.Shell_Access
+   renames uTUI.Implementation.Views_Aggregation.Get_Shell;
+
+   procedure Set_Shell
+     (Self  : in out View_Aggregation'Class;
+      Shell : uTUI.Types.Shell_Access)
+   renames uTUI.Implementation.Views_Aggregation.Set_Shell;
 
 end uTUI.Implementation.Views_Aggregation.Internals;

@@ -41,6 +41,10 @@ is
    --  Request the bounds of the shell for drawing purposes. Empty rectangle
    --  means that redraw is not needed.
 
+   procedure Invalidate
+     (Self : in out Shell'Class;
+      Area : uTUI.Rectangles.Rectangle);
+
    overriding procedure Draw
      (Self : in out Shell; Canvas : in out uTUI.Canvases.Canvas'Class);
 
@@ -59,8 +63,11 @@ private
    type State_Kind is (Initial, CUP_DSR_6, Redraw, Normal);
 
    type Shell is limited new uTUI.Shells.Abstract_Shell with record
-      Root  : uTUI.Widgets.Widget_Access;
-      State : State_Kind := Initial;
+      Root     : uTUI.Widgets.Widget_Access;
+      State    : State_Kind := Initial;
+      Damaged  : uTUI.Rectangles.Rectangle := (others => <>);
+      Viewport : uTUI.Rectangles.Rectangle :=
+        (Top => 0, Left => 0, Bottom => 24, Right => 79);
    end record;
 
 end uTUI.Widgets.Shells;
