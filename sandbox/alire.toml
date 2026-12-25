@@ -19,10 +19,8 @@ generate_c = false
 "*" = "development"
 
 [[depends-on]]
-a0b_awaits_astc = "*"
-gnat_native = "*"
-utui_core = "*"
+baretty_widgets_toolkit = "*"
 
 [[pins]]
 a0b_awaits_astc = { path = "../../a0b-awaits-astc" }
-utui_core = { path = ".." }
+baretty_widgets_toolkit = { path = ".." }
