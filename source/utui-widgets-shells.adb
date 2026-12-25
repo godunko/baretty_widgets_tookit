@@ -5,6 +5,7 @@
 --
 
 with uTUI.Extents;
+with uTUI.Implementation.Views_Aggregation.Internals;
 with uTUI.Implementation.Views_Geometry.Internals;
 with uTUI.Points;
 with uTUI.Widgets.Internals;
@@ -123,6 +124,8 @@ package body uTUI.Widgets.Shells is
      (Self : in out Shell'Class; Root : uTUI.Widgets.Widget_Access) is
    begin
       Self.Root := Root;
+      uTUI.Implementation.Views_Aggregation.Internals.Set_Shell
+        (Root.all, Self'Unchecked_Access);
    end Set_Root;
 
 end uTUI.Widgets.Shells;
