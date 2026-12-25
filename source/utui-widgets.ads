@@ -10,7 +10,7 @@ private with uTUI.Canvases;
 private with uTUI.Events;
 private with uTUI.Implementation.Views_Aggregation;
 private with uTUI.Rectangles;
-limited with uTUI.Widgets.Containers;
+with uTUI.Types;
 
 package uTUI.Widgets
   with Pure
@@ -18,12 +18,9 @@ is
 
    type Widget is abstract tagged limited private;
 
-   type Widget_Access is access all Widget'Class with Storage_Size => 0;
+   subtype Widget_Access is uTUI.Types.Widget_Access;
 
-   type Container_Access is access all uTUI.Widgets.Containers.Container'Class
-   with Storage_Size => 0;
-
-   function Parent (Self : Widget'Class) return Container_Access
+   function Parent (Self : Widget'Class) return uTUI.Types.Container_Access
    with Inline;
    --  Return the containing widget, or null when not attached.
 
@@ -32,6 +29,8 @@ is
    --  function Height (Self : Widget'Class) return uTUI.Row_Extent;
 
 private
+
+   use type Widget_Access;
 
    type Widget is abstract limited
      new uTUI.Implementation.Views_Aggregation.View_Aggregation

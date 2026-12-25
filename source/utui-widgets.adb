@@ -5,6 +5,10 @@
 --
 
 with uTUI.Styles;
+
+pragma Warnings (Off, "unit ""uTUI.Widgets.Containers"" is not referenced");
+--  XXX GNAT FSF 16: suppress warning about unused unit, this unit is necessary
+--  for type conversions involving `Container_Access`.
 with uTUI.Widgets.Containers;
 
 package body uTUI.Widgets is
@@ -78,9 +82,9 @@ package body uTUI.Widgets is
    -- Parent --
    ------------
 
-   function Parent (Self : Widget'Class) return Container_Access is
+   function Parent (Self : Widget'Class) return uTUI.Types.Container_Access is
    begin
-      return Container_Access (Self.Internal_Aggregation_Parent);
+      return uTUI.Types.Container_Access (Self.Internal_Aggregation_Parent);
    end Parent;
 
    ----------------
