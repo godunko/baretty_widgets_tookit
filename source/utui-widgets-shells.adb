@@ -6,7 +6,6 @@
 
 with uTUI.Extents;
 with uTUI.Implementation.Views_Aggregation.Internals;
-with uTUI.Implementation.Views_Geometry.Internals;
 with uTUI.Points;
 with uTUI.Widgets.Internals;
 
