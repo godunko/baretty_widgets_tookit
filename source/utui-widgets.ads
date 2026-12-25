@@ -78,4 +78,7 @@ private
      (Self       : in out Widget'Class;
       Code_Point : uTUI.Code_Point) return Boolean;
 
+   function Parent (Self : Widget'Class) return uTUI.Types.Container_Access
+   is (Self.Internal_Aggregation_Parent);
+
 end uTUI.Widgets;

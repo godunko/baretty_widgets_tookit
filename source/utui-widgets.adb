@@ -78,15 +78,6 @@ package body uTUI.Widgets is
          (Background => uTUI.Styles.Blue, others => <>));
    end Draw;
 
-   ------------
-   -- Parent --
-   ------------
-
-   function Parent (Self : Widget'Class) return uTUI.Types.Container_Access is
-   begin
-      return uTUI.Types.Container_Access (Self.Internal_Aggregation_Parent);
-   end Parent;
-
    ----------------
    -- Query_Draw --
    ----------------

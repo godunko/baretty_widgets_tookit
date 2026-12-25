@@ -9,6 +9,7 @@
 --  update it.
 
 with uTUI.Implementation.Views_Geometry;
+with uTUI.Types;
 
 package uTUI.Implementation.Views_Aggregation
   with Pure
@@ -21,21 +22,22 @@ is
    with Storage_Size => 0;
 
    function Internal_Aggregation_Parent
-     (Self : View_Aggregation'Class) return View_Access;
+     (Self : View_Aggregation'Class) return uTUI.Types.Container_Access;
 
 private
 
    type View_Aggregation is abstract limited
      new Views_Geometry.View_Geometry with
    record
-      Parent   : View_Access := null;
-      Previous : View_Access := null;
-      Next     : View_Access := null;
-      First    : View_Access := null;
+      Parent   : uTUI.Types.Container_Access := null;
+      Previous : View_Access                 := null;
+      Next     : View_Access                 := null;
+      First    : View_Access                 := null;
    end record;
    --  Children form a circular doubly linked list.
 
    function Internal_Aggregation_Parent
-     (Self : View_Aggregation'Class) return View_Access is (Self.Parent);
+     (Self : View_Aggregation'Class) return uTUI.Types.Container_Access
+   is (Self.Parent);
 
 end uTUI.Implementation.Views_Aggregation;
