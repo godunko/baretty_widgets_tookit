@@ -6,9 +6,11 @@
 
 with uTUI.Application;
 with uTUI.Main_Windows;
+with uTUI.Widgets.Shells;
 
 package body Application is
 
+   Shell       : aliased uTUI.Widgets.Shells.Shell;
    Main_Window : aliased uTUI.Main_Windows.Main_Window;
 
    --------------
@@ -27,7 +29,8 @@ package body Application is
    procedure Initialize is
    begin
       uTUI.Application.Initialize;
-      uTUI.Application.Set_Root (Main_Window'Access);
+      Shell.Set_Root (Main_Window'Access);
+      uTUI.Application.Set_Shell (Shell'Access);
    end Initialize;
 
    ---------

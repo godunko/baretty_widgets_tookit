@@ -19,7 +19,6 @@ with uTUI.Implementation.ANSI_Input_Parsers;
 with uTUI.Implementation.ANSI_Output_Encoders;
 with uTUI.Implementation.Render_Planners;
 with uTUI.Rectangles;
-with uTUI.Shells;
 with uTUI.Terminal.IO;
 
 package body uTUI.Application is
@@ -27,7 +26,7 @@ package body uTUI.Application is
    Input_Parser : uTUI.Implementation.ANSI_Input_Parsers.ANSI_Input_Parser;
    Frame        : aliased uTUI.Cell_Buffers.Static_Cell_Buffer (256, 256, 256);
    Canvas       : uTUI.Canvases.Canvas (Frame'Access);
-   Shell        : uTUI.Shells.Shell;
+   Shell        : uTUI.Shells.Shell_Access;
    Buffer       : aliased uTUI.Code_Unit_Array := [1 .. 4_096 => <>];
    Planner      : uTUI.Implementation.Render_Planners.Render_Planner
                     (Frame'Access);
@@ -229,13 +228,13 @@ package body uTUI.Application is
       end loop;
    end Run;
 
-   --------------
-   -- Set_Root --
-   --------------
+   ---------------
+   -- Set_Shell --
+   ---------------
 
-   procedure Set_Root (Root : not null uTUI.Widgets.Widget_Access) is
+   procedure Set_Shell (Shell : not null uTUI.Shells.Shell_Access) is
    begin
-      Shell.Set_Root (Root);
-   end Set_Root;
+      Application.Shell := Shell;
+   end Set_Shell;
 
 end uTUI.Application;

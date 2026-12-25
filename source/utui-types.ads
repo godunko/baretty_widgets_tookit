@@ -7,7 +7,7 @@
 --  Types for widget and container access pointers to break circular
 --  dependencies between packages.
 
-pragma Restrictions (No_Elaboration_Code);
+--  pragma Restrictions (No_Elaboration_Code);
 
 limited with uTUI.Widgets.Containers;
 

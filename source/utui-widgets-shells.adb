@@ -15,7 +15,7 @@ package body uTUI.Widgets.Shells is
    -- Dispatch_Event --
    --------------------
 
-   not overriding procedure Dispatch_Event
+   overriding procedure Dispatch_Event
      (Self  : in out Shell;
       Event : uTUI.Events.Event)
    is
@@ -47,7 +47,7 @@ package body uTUI.Widgets.Shells is
    -- Draw --
    ----------
 
-   not overriding procedure Draw
+   overriding procedure Draw
      (Self : in out Shell; Canvas : in out uTUI.Canvases.Canvas'Class) is
    begin
       if Self.State not in Redraw | Normal then
@@ -65,20 +65,20 @@ package body uTUI.Widgets.Shells is
    -- Need_Request --
    ------------------
 
-   not overriding procedure Need_Request
+   overriding procedure Need_Request
      (Self    : in out Shell;
-      Request : in out Shells.Request) is
+      Request : in out uTUI.Shells.Request) is
    begin
       case Self.State is
          when Initial =>
-            Request := (Kind => CUP_DSR_6);
+            Request := (Kind => uTUI.Shells.CUP_DSR_6);
             Self.State := CUP_DSR_6;
 
          when CUP_DSR_6 =>
-            Request := (Kind => None);
+            Request := (Kind => uTUI.Shells.None);
 
          when Redraw | Normal =>
-            Request := (Kind => None);
+            Request := (Kind => uTUI.Shells.None);
       end case;
    end Need_Request;
 
@@ -86,7 +86,7 @@ package body uTUI.Widgets.Shells is
    -- Query_Draw --
    ----------------
 
-   not overriding procedure Query_Draw
+   overriding procedure Query_Draw
      (Self : in out Shell; Bounds : out uTUI.Rectangles.Rectangle) is
    begin
       if Self.State = Redraw then
