@@ -34,6 +34,10 @@ private
 
    use type Widget_Access;
 
+   ----------------------
+   --  Geometry Facet  --
+   ----------------------
+
    package Views_Geometry_Facet is
 
       type View_Geometry is abstract tagged limited private;
@@ -84,6 +88,10 @@ private
          Bounds : uTUI.Rectangles.Rectangle);
 
    end Views_Geometry_Facet;
+
+   -------------------------
+   --  Aggregation Facet  --
+   -------------------------
 
    package Views_Aggregation_Facet is
 
@@ -145,6 +153,10 @@ private
 
    end Views_Aggregation_Facet;
 
+   ----------------------
+   -- Rendering Facet  --
+   ----------------------
+
    package Views_Rendering_Facet is
 
       type View_Renderable is abstract limited
@@ -167,6 +179,10 @@ private
       with null record;
 
    end Views_Rendering_Facet;
+
+   --------------
+   --  Widget  --
+   --------------
 
    type Widget is abstract limited
      new Views_Rendering_Facet.View_Renderable
