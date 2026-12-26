@@ -45,7 +45,7 @@ package body Views_Rendering_Facet is
             --  associated with a shell.
 
             Shell :=
-              uTUI.Implementation.Views_Aggregation.Internals.Get_Shell
+              uTUI.Widgets.Views_Aggregation_Facet.Internals.Get_Shell
                 (Current.all);
 
             if Shell /= null then

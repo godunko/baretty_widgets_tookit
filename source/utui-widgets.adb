@@ -4,7 +4,6 @@
 --  SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 --
 
-with uTUI.Implementation.Views_Aggregation.Internals;
 with uTUI.Implementation.Views_Geometry.Internals;
 with uTUI.Points;
 with uTUI.Styles;
@@ -120,6 +119,12 @@ package body uTUI.Widgets is
    --  begin
    --     return Self.Bounds.Right - Self.Bounds.Left;
    --  end Width;
+
+   -----------------------------
+   -- Views_Aggregation_Facet --
+   -----------------------------
+
+   package body Views_Aggregation_Facet is separate;
 
    ---------------------------
    -- Views_Rendering_Facet --

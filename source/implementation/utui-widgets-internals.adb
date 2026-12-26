@@ -6,7 +6,6 @@
 
 pragma Restrictions (No_Elaboration_Code);
 
-with uTUI.Implementation.Views_Aggregation.Internals;
 with uTUI.Implementation.Views_Geometry.Internals;
 
 package body uTUI.Widgets.Internals is
@@ -31,17 +30,6 @@ package body uTUI.Widgets.Internals is
    begin
       return uTUI.Implementation.Views_Geometry.Internals.Get_Extent (Widget);
    end Get_Extent;
-
-   ---------------
-   -- Get_Shell --
-   ---------------
-
-   function Get_Shell
-     (Widget : uTUI.Widgets.Widget'Class) return uTUI.Types.Shell_Access is
-   begin
-      return
-        uTUI.Implementation.Views_Aggregation.Internals.Get_Shell (Widget);
-   end Get_Shell;
 
    ----------------
    -- Set_Bounds --

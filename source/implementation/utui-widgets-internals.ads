@@ -32,8 +32,4 @@ is
    with Inline;
    --  Get size of the widget as an extent.
 
-   function Get_Shell
-     (Widget : uTUI.Widgets.Widget'Class) return uTUI.Types.Shell_Access
-   with Inline;
-
 end uTUI.Widgets.Internals;

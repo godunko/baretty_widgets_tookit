@@ -4,7 +4,8 @@
 --  SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 --
 
-package body uTUI.Implementation.Views_Aggregation is
+separate (uTUI.Widgets)
+package body Views_Aggregation_Facet is
 
    ------------
    -- Attach --
@@ -18,6 +19,27 @@ package body uTUI.Implementation.Views_Aggregation is
    --     Shell.Root := View;
    --  end Attach;
 
+   package body Internals is
+
+      ---------------
+      -- Get_Shell --
+      ---------------
+
+      function Get_Shell
+        (Self : View_Aggregation'Class) return uTUI.Types.Shell_Access
+      renames uTUI.Widgets.Views_Aggregation_Facet.Get_Shell;
+
+      ---------------
+      -- Set_Shell --
+      ---------------
+
+      procedure Set_Shell
+        (Self  : in out View_Aggregation'Class;
+         Shell : uTUI.Types.Shell_Access)
+      renames uTUI.Widgets.Views_Aggregation_Facet.Set_Shell;
+
+   end Internals;
+
    ---------------
    -- Set_Shell --
    ---------------
@@ -29,4 +51,4 @@ package body uTUI.Implementation.Views_Aggregation is
       Self.Shell := Shell;
    end Set_Shell;
 
-end uTUI.Implementation.Views_Aggregation;
+end Views_Aggregation_Facet;

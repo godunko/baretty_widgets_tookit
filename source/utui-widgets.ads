@@ -8,7 +8,7 @@
 
 private with uTUI.Canvases;
 private with uTUI.Events;
-private with uTUI.Implementation.Views_Aggregation;
+private with uTUI.Implementation.Views_Geometry;
 private with uTUI.Rectangles;
 with uTUI.Types;
 
@@ -32,10 +32,70 @@ private
 
    use type Widget_Access;
 
+   package Views_Aggregation_Facet is
+
+      type View_Aggregation is abstract limited
+        new uTUI.Implementation.Views_Geometry.View_Geometry with private;
+
+      type View_Access is access all View_Aggregation'Class
+      with Storage_Size => 0;
+
+      function Internal_Aggregation_Parent
+        (Self : View_Aggregation'Class) return uTUI.Types.Container_Access;
+
+      package Internals is
+
+         function Get_Shell
+           (Self : View_Aggregation'Class) return uTUI.Types.Shell_Access
+         with Inline_Always;
+
+         procedure Set_Shell
+           (Self  : in out View_Aggregation'Class;
+            Shell : uTUI.Types.Shell_Access)
+         with Inline_Always;
+
+      end Internals;
+
+   private
+
+      use type uTUI.Types.Container_Access;
+      use type uTUI.Types.Shell_Access;
+
+      type View_Aggregation is abstract limited
+        new uTUI.Implementation.Views_Geometry.View_Geometry with
+      record
+         Shell    : uTUI.Types.Shell_Access     := null;
+         Parent   : uTUI.Types.Container_Access := null;
+         Previous : View_Access                 := null;
+         Next     : View_Access                 := null;
+         First    : View_Access                 := null;
+      end record;
+      --  Children form a circular doubly linked list.
+
+      function Internal_Aggregation_Parent
+        (Self : View_Aggregation'Class) return uTUI.Types.Container_Access
+      is (Self.Parent);
+
+      function Get_Shell
+        (Self : View_Aggregation'Class) return uTUI.Types.Shell_Access
+      is (Self.Shell);
+
+      procedure Set_Shell
+        (Self  : in out View_Aggregation'Class;
+         Shell : uTUI.Types.Shell_Access)
+      with Pre =>
+        (Shell /= null and Self.Parent = null) or Shell = null;
+
+      --  procedure Attach
+      --    (Shell : not null uTUI.Types.Shell_Access;
+      --     View  : not null View_Access);
+
+   end Views_Aggregation_Facet;
+
    package Views_Rendering_Facet is
 
       type View_Renderable is abstract limited
-        new uTUI.Implementation.Views_Aggregation.View_Aggregation
+        new Views_Aggregation_Facet.View_Aggregation
       with private;
 
       not overriding procedure Draw
@@ -50,7 +110,7 @@ private
    private
 
       type View_Renderable is abstract limited
-        new uTUI.Implementation.Views_Aggregation.View_Aggregation
+        new Views_Aggregation_Facet.View_Aggregation
       with null record;
 
    end Views_Rendering_Facet;
