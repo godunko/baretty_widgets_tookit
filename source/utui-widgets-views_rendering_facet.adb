@@ -19,7 +19,7 @@ package body Views_Rendering_Facet is
       use type uTUI.Types.Shell_Access;
 
       Damaged : uTUI.Rectangles.Rectangle := Area;
-      Current : uTUI.Types.Widget_Access := Widget (Self)'Unchecked_Access;
+      Current : uTUI.Widgets.Widget_Access := Widget (Self)'Unchecked_Access;
       Parent  : uTUI.Types.Container_Access := Current.Parent;
       Shell   : uTUI.Types.Shell_Access;
 
@@ -58,7 +58,7 @@ package body Views_Rendering_Facet is
               (uTUI.Points.Point'(0, 0), Parent.Extent));
          --  Clip the damage region to the parent's extent.
 
-         Current := uTUI.Types.Widget_Access (Parent);
+         Current := uTUI.Widgets.Widget_Access (Parent);
          Parent  := Current.Parent;
       end loop;
    end Invalidate;

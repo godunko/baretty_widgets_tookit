@@ -20,7 +20,7 @@ is
 
    type Widget is abstract tagged limited private;
 
-   subtype Widget_Access is uTUI.Types.Widget_Access;
+   type Widget_Access is access all Widget'Class with Storage_Size => 0;
 
    function Parent (Self : Widget'Class) return uTUI.Types.Container_Access
    with Inline;
@@ -31,8 +31,6 @@ is
    --  function Height (Self : Widget'Class) return uTUI.Row_Extent;
 
 private
-
-   use type Widget_Access;
 
    ----------------------
    --  Geometry Facet  --

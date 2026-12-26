@@ -16,9 +16,6 @@ package uTUI.Types
   with Pure
 is
 
-   type Widget_Access is access all uTUI.Widgets.Widget'Class
-   with Storage_Size => 0;
-
    type Container_Access is access all uTUI.Widgets.Containers.Container'Class
    with Storage_Size => 0;
 
