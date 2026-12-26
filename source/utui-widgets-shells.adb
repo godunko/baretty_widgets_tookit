@@ -40,6 +40,9 @@ package body uTUI.Widgets.Shells is
                     (Event.Response.Row, Event.Response.Column));
             uTUI.Widgets.Internals.Set_Bounds (Self.Root.all, Self.Viewport);
             Self.State := Redraw;
+
+         when uTUI.Events.Sensor =>
+            Self.Root.Dispatch_Sensor (Event.Sensor);
       end case;
    end Dispatch_Event;
 

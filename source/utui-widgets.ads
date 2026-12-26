@@ -66,6 +66,10 @@ private
      (Self       : in out Widget;
       Code_Point : uTUI.Code_Point) return Boolean is (False);
 
+   not overriding procedure On_Sensor
+     (Self   : in out Widget;
+      Sensor : uTUI.Events.Sensor_Identifier) is null;
+
    function Dispatch_Key
      (Self      : in out Widget'Class;
       Key       : uTUI.Events.Key_Kind;
@@ -74,6 +78,10 @@ private
    function Dispatch_Code_Point
      (Self       : in out Widget'Class;
       Code_Point : uTUI.Code_Point) return Boolean;
+
+   procedure Dispatch_Sensor
+     (Self   : in out Widget'Class;
+      Sensor : uTUI.Events.Sensor_Identifier);
 
    function Parent (Self : Widget'Class) return uTUI.Types.Container_Access
    is (Self.Internal_Aggregation_Parent);

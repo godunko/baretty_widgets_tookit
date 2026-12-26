@@ -63,6 +63,17 @@ package body uTUI.Widgets is
       return Self.On_Key_Bubble (Key, Modifiers);
    end Dispatch_Key;
 
+   ---------------------
+   -- Dispatch_Sensor --
+   ---------------------
+
+   procedure Dispatch_Sensor
+     (Self   : in out Widget'Class;
+      Sensor : uTUI.Events.Sensor_Identifier) is
+   begin
+      Self.On_Sensor (Sensor);
+   end Dispatch_Sensor;
+
    ----------
    -- Draw --
    ----------
