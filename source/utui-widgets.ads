@@ -8,9 +8,11 @@
 
 private with uTUI.Canvases;
 private with uTUI.Events;
-private with uTUI.Implementation.Views_Geometry;
+private with uTUI.Extents;
+private with uTUI.Points;
 private with uTUI.Rectangles;
 with uTUI.Types;
+private with uTUI.Vectors;
 
 package uTUI.Widgets
   with Pure
@@ -32,10 +34,61 @@ private
 
    use type Widget_Access;
 
+   package Views_Geometry_Facet is
+
+      type View_Geometry is abstract tagged limited private;
+
+      function Width (Self : View_Geometry'Class) return uTUI.Column_Extent
+      with Inline;
+      --  Returns the width of the view.
+
+      function Height (Self : View_Geometry'Class) return uTUI.Row_Extent
+      with Inline;
+      --  Returns the height of the view.
+
+      function Extent (Self : View_Geometry'Class) return uTUI.Extents.Extent
+      with Inline;
+      --  Returns the extent of the view.
+
+      not overriding procedure On_Bounds_Changed
+        (View : in out View_Geometry) is abstract;
+      --  Called when the bounds of the view have changed.
+
+      package Internals is
+
+         procedure Set_Bounds
+           (View   : in out View_Geometry'Class;
+            Bounds : uTUI.Rectangles.Rectangle)
+         with Inline_Always;
+
+         --  function Get_Bounds
+         --    (View : View_Geometry'Class) return uTUI.Rectangles.Rectangle;
+
+         function Get_Displacement
+           (View : View_Geometry'Class) return uTUI.Vectors.Vector
+         with Inline_Always;
+
+      end Internals;
+
+   private
+
+      type View_Geometry is abstract tagged limited record
+         Bounds : uTUI.Rectangles.Rectangle;
+      end record;
+
+      function Origin (Self : View_Geometry'Class) return uTUI.Points.Point
+      is ((Self.Bounds.Top, Self.Bounds.Left));
+
+      procedure Set_Bounds
+        (View   : in out View_Geometry'Class;
+         Bounds : uTUI.Rectangles.Rectangle);
+
+   end Views_Geometry_Facet;
+
    package Views_Aggregation_Facet is
 
       type View_Aggregation is abstract limited
-        new uTUI.Implementation.Views_Geometry.View_Geometry with private;
+        new Views_Geometry_Facet.View_Geometry with private;
 
       type View_Access is access all View_Aggregation'Class
       with Storage_Size => 0;
@@ -62,7 +115,7 @@ private
       use type uTUI.Types.Shell_Access;
 
       type View_Aggregation is abstract limited
-        new uTUI.Implementation.Views_Geometry.View_Geometry with
+        new Views_Geometry_Facet.View_Geometry with
       record
          Shell    : uTUI.Types.Shell_Access     := null;
          Parent   : uTUI.Types.Container_Access := null;

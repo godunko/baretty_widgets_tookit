@@ -26,17 +26,13 @@ package body Views_Rendering_Facet is
    begin
       uTUI.Rectangles.Intersect
         (Damaged,
-         uTUI.Rectangles.Construct
-           (uTUI.Points.Point'(0, 0),
-            uTUI.Implementation.Views_Geometry.Internals.Get_Extent
-              (Current.all)));
+         uTUI.Rectangles.Construct (uTUI.Points.Point'(0, 0), Current.Extent));
       --  Clip the damage region to the initial widget's extent.
 
       while not uTUI.Rectangles.Is_Empty (Damaged) loop
          uTUI.Rectangles.Translate
            (Damaged,
-            uTUI.Implementation.Views_Geometry.Internals.Get_Displacement
-              (Current.all));
+            Views_Geometry_Facet.Internals.Get_Displacement (Current.all));
          --  Translate the damage region into coordinate system of the
          --  parent widget.
 
@@ -59,9 +55,7 @@ package body Views_Rendering_Facet is
          uTUI.Rectangles.Intersect
            (Damaged,
             uTUI.Rectangles.Construct
-              (uTUI.Points.Point'(0, 0),
-               uTUI.Implementation.Views_Geometry.Internals.Get_Extent
-                 (Parent.all)));
+              (uTUI.Points.Point'(0, 0), Parent.Extent));
          --  Clip the damage region to the parent's extent.
 
          Current := uTUI.Types.Widget_Access (Parent);

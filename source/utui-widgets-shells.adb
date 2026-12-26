@@ -6,7 +6,6 @@
 
 with uTUI.Extents;
 with uTUI.Points;
-with uTUI.Widgets.Internals;
 
 package body uTUI.Widgets.Shells is
 
@@ -37,7 +36,8 @@ package body uTUI.Widgets.Shells is
                  (uTUI.Points.Point'(0, 0),
                   uTUI.Extents.Extent'
                     (Event.Response.Row, Event.Response.Column));
-            uTUI.Widgets.Internals.Set_Bounds (Self.Root.all, Self.Viewport);
+            Views_Geometry_Facet.Internals.Set_Bounds
+              (Self.Root.all, Self.Viewport);
             Self.State := Redraw;
 
          when uTUI.Events.Sensor =>
