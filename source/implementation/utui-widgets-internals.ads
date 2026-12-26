@@ -10,7 +10,6 @@
 pragma Restrictions (No_Elaboration_Code);
 
 with uTUI.Extents;
-with uTUI.Implementation.Views_Rendering;
 with uTUI.Rectangles;
 with uTUI.Vectors;
 
@@ -22,15 +21,6 @@ is
      (Widget : in out uTUI.Widgets.Widget'Class;
       Bounds : uTUI.Rectangles.Rectangle)
    with Inline;
-
-   function As_Widget
-     (View : in out uTUI.Implementation.Views_Rendering.View_Renderable'Class)
-      return not null Widget_Access
-   with Inline;
-
-   --  function Get_Bounds
-   --    (Widget : uTUI.Widgets.Widget'Class) return uTUI.Rectangles.Rectangle
-   --  with Inline;
 
    function Get_Displacement
      (Widget : uTUI.Widgets.Widget'Class) return uTUI.Vectors.Vector

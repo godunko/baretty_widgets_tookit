@@ -11,39 +11,6 @@ with uTUI.Implementation.Views_Geometry.Internals;
 
 package body uTUI.Widgets.Internals is
 
-   ---------------
-   -- As_Widget --
-   ---------------
-
-   --  function As_Widget
-   --    (View :
-   --       in out uTUI.Implementation.Views_Aggregation.View_Aggregation'Class)
-   --     return not null Widget_Access is
-   --  begin
-   --     return uTUI.Widgets.Widget (View)'Unchecked_Access;
-   --  end As_Widget;
-
-   ---------------
-   -- As_Widget --
-   ---------------
-
-   function As_Widget
-     (View : in out uTUI.Implementation.Views_Rendering.View_Renderable'Class)
-      return not null Widget_Access is
-   begin
-      return uTUI.Widgets.Widget (View)'Unchecked_Access;
-   end As_Widget;
-
-   --  ----------------
-   --  -- Get_Bounds --
-   --  ----------------
-
-   --  function Get_Bounds
-   --    (Widget : uTUI.Widgets.Widget'Class) return uTUI.Rectangles.Rectangle is
-   --  begin
-   --     return uTUI.Implementation.Views_Geometry.Internals.Get_Bounds (Widget);
-   --  end Get_Bounds;
-
    ----------------------
    -- Get_Displacement --
    ----------------------

@@ -4,8 +4,11 @@
 --  SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 --
 
+with uTUI.Implementation.Views_Aggregation.Internals;
+with uTUI.Implementation.Views_Geometry.Internals;
 with uTUI.Points;
 with uTUI.Styles;
+with uTUI.Widgets.Shells;
 
 pragma Warnings (Off, "unit ""uTUI.Widgets.Containers"" is not referenced");
 --  XXX GNAT FSF 16: suppress warning about unused unit, this unit is necessary
@@ -117,5 +120,11 @@ package body uTUI.Widgets is
    --  begin
    --     return Self.Bounds.Right - Self.Bounds.Left;
    --  end Width;
+
+   ---------------------------
+   -- Views_Rendering_Facet --
+   ---------------------------
+
+   package body Views_Rendering_Facet is separate;
 
 end uTUI.Widgets;

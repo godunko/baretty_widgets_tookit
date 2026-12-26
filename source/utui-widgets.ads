@@ -8,7 +8,7 @@
 
 private with uTUI.Canvases;
 private with uTUI.Events;
-private with uTUI.Implementation.Views_Rendering;
+private with uTUI.Implementation.Views_Aggregation;
 private with uTUI.Rectangles;
 with uTUI.Types;
 
@@ -32,8 +32,31 @@ private
 
    use type Widget_Access;
 
+   package Views_Rendering_Facet is
+
+      type View_Renderable is abstract limited
+        new uTUI.Implementation.Views_Aggregation.View_Aggregation
+      with private;
+
+      not overriding procedure Draw
+        (Self   : in out View_Renderable;
+         Canvas : in out uTUI.Canvases.Canvas'Class) is abstract;
+
+      procedure Invalidate
+        (Self : in out View_Renderable'Class;
+         Area : uTUI.Rectangles.Rectangle);
+      --  Invalidate the specified area of the view.
+
+   private
+
+      type View_Renderable is abstract limited
+        new uTUI.Implementation.Views_Aggregation.View_Aggregation
+      with null record;
+
+   end Views_Rendering_Facet;
+
    type Widget is abstract limited
-     new uTUI.Implementation.Views_Rendering.View_Renderable
+     new Views_Rendering_Facet.View_Renderable
    with record
       Focus : Widget_Access;
    end record;
