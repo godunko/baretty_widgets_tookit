@@ -13,7 +13,7 @@ package body Views_Aggregation_Facet is
 
    --  procedure Attach
    --    (Shell : not null uTUI.Types.Shell_Access;
-   --     View  : not null View_Access) is
+   --     View  : not null Widget_Access) is
    --  begin
    --     View.Shell := Shell;
    --     Shell.Root := View;
