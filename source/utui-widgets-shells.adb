@@ -102,8 +102,12 @@ package body uTUI.Widgets.Shells is
    ----------------
 
    overriding procedure Query_Draw
-     (Self : in out Shell; Bounds : out uTUI.Rectangles.Rectangle) is
+     (Self     : in out Shell;
+      Viewport : out uTUI.Rectangles.Rectangle;
+      Bounds   : out uTUI.Rectangles.Rectangle) is
    begin
+      Viewport := Self.Viewport;
+
       if Self.State = Redraw then
          Bounds       := Self.Viewport;
          Self.Damaged := (others => <>);

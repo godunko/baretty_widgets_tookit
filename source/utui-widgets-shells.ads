@@ -37,7 +37,9 @@ is
      (Self : in out Shell'Class; Root : uTUI.Widgets.Widget_Access);
 
    overriding procedure Query_Draw
-     (Self : in out Shell; Bounds : out uTUI.Rectangles.Rectangle);
+     (Self     : in out Shell;
+      Viewport : out uTUI.Rectangles.Rectangle;
+      Bounds   : out uTUI.Rectangles.Rectangle);
    --  Request the bounds of the shell for drawing purposes. Empty rectangle
    --  means that redraw is not needed.
 
