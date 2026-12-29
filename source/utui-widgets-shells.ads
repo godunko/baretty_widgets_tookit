@@ -19,18 +19,6 @@ package uTUI.Widgets.Shells
   with Pure
 is
 
-   type Request_Kind is (None, CUP_DSR_6);
-
-   type Request (Kind : Request_Kind := None) is record
-      case Kind is
-         when None =>
-            null;
-
-         when CUP_DSR_6 =>
-            null;
-      end case;
-   end record;
-
    type Shell is  limited new uTUI.Shells.Abstract_Shell with private;
 
    procedure Set_Root
