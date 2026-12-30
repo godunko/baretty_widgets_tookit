@@ -24,6 +24,15 @@ package body uTUI.Widgets.Shells is
          when uTUI.Events.None =>
             null;
 
+         when uTUI.Events.Screen_Resize =>
+            Self.Viewport :=
+              uTUI.Rectangles.Construct
+                (uTUI.Points.Point'(0, 0),
+                 uTUI.Extents.Extent'(Event.Row, Event.Column));
+            Views_Geometry_Facet.Internals.Set_Bounds
+              (Self.Root.all, Self.Viewport);
+            Self.State := Redraw;
+
          when uTUI.Events.Char =>
             Done := Self.Root.On_Code_Point_Target (Event.Char);
 
@@ -31,14 +40,7 @@ package body uTUI.Widgets.Shells is
             Done := Self.Root.Dispatch_Key (Event.Key, Event.Modifiers);
 
          when uTUI.Events.Response =>
-            Self.Viewport :=
-               uTUI.Rectangles.Construct
-                 (uTUI.Points.Point'(0, 0),
-                  uTUI.Extents.Extent'
-                    (Event.Response.Row, Event.Response.Column));
-            Views_Geometry_Facet.Internals.Set_Bounds
-              (Self.Root.all, Self.Viewport);
-            Self.State := Redraw;
+            null;
 
          when uTUI.Events.Sensor =>
             Self.Root.Dispatch_Sensor (Event.Sensor);
@@ -75,27 +77,6 @@ package body uTUI.Widgets.Shells is
         (Self.Damaged,
          uTUI.Rectangles.Intersection (Area, Self.Viewport));
    end Invalidate;
-
-   ------------------
-   -- Need_Request --
-   ------------------
-
-   overriding procedure Need_Request
-     (Self    : in out Shell;
-      Request : in out uTUI.Shells.Request) is
-   begin
-      case Self.State is
-         when Initial =>
-            Request := (Kind => uTUI.Shells.CUP_DSR_6);
-            Self.State := CUP_DSR_6;
-
-         when CUP_DSR_6 =>
-            Request := (Kind => uTUI.Shells.None);
-
-         when Redraw | Normal =>
-            Request := (Kind => uTUI.Shells.None);
-      end case;
-   end Need_Request;
 
    ----------------
    -- Query_Draw --

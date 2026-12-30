@@ -42,15 +42,9 @@ is
      (Self  : in out Shell;
       Event : uTUI.Events.Event);
 
-   overriding procedure Need_Request
-     (Self    : in out Shell;
-      Request : in out uTUI.Shells.Request);
-   --  Called from the application's event loop to allow the shell to request
-   --  information from the terminal.
-
 private
 
-   type State_Kind is (Initial, CUP_DSR_6, Redraw, Normal);
+   type State_Kind is (Initial, Redraw, Normal);
 
    type Shell is limited new uTUI.Shells.Abstract_Shell with record
       Root     : uTUI.Widgets.Widget_Access;
