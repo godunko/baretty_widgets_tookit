@@ -58,8 +58,6 @@ package body uTUI.Widgets.Shells is
          return;
       end if;
 
-      Self.State := Normal;
-
       if Self.Root /= null then
          Self.Root.Draw (Canvas);
       end if;
@@ -92,6 +90,7 @@ package body uTUI.Widgets.Shells is
       if Self.State = Redraw then
          Bounds       := Self.Viewport;
          Self.Damaged := (others => <>);
+         Self.State   := Normal;
 
       elsif Self.State = Normal then
          Bounds       := Self.Damaged;
