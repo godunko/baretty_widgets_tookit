@@ -33,10 +33,10 @@ package body Views_Aggregation_Facet is
         (Container : not null uTUI.Types.Container_Access;
          Child     : not null Widget_Access)
       is
-         Container_View : View_Aggregation
-           renames View_Aggregation (Container.all);
-         Child_View     : View_Aggregation
-           renames View_Aggregation (Child.all);
+         Container_View : View_Aggregation renames
+           View_Aggregation (Container.all);
+         Child_View     : View_Aggregation renames
+           View_Aggregation (Child.all);
 
       begin
          if Container_View.First = null then
