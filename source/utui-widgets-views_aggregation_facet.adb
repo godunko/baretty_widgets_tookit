@@ -55,6 +55,13 @@ package body Views_Aggregation_Facet is
          Child_View.Parent := Container;
       end Attach;
 
+      -----------------
+      -- First_Child --
+      -----------------
+
+      function First_Child (Self : View_Aggregation'Class) return Widget_Access
+      is (Self.First);
+
       ---------------
       -- Get_Shell --
       ---------------
@@ -62,6 +69,14 @@ package body Views_Aggregation_Facet is
       function Get_Shell
         (Self : View_Aggregation'Class) return uTUI.Types.Shell_Access
       renames uTUI.Widgets.Views_Aggregation_Facet.Get_Shell;
+
+      ------------------
+      -- Next_Sibling --
+      ------------------
+
+      function Next_Sibling
+        (Self : View_Aggregation'Class) return Widget_Access
+      is (Self.Next);
 
       ---------------
       -- Set_Shell --

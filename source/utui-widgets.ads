@@ -101,6 +101,14 @@ private
 
       package Internals is
 
+         function First_Child
+           (Self : View_Aggregation'Class) return Widget_Access
+         with Inline_Always;
+
+         function Next_Sibling
+           (Self : View_Aggregation'Class) return Widget_Access
+         with Inline_Always;
+
          function Get_Shell
            (Self : View_Aggregation'Class) return uTUI.Types.Shell_Access
          with Inline_Always;
