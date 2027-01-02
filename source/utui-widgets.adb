@@ -69,9 +69,26 @@ package body uTUI.Widgets is
 
    procedure Dispatch_Sensor
      (Self   : in out Widget'Class;
-      Sensor : uTUI.Events.Sensor_Identifier) is
+      Sensor : uTUI.Events.Sensor_Identifier)
+   is
+      First : constant Widget_Access :=
+        Views_Aggregation.Internals.First_Child (Self);
+      Child : Widget_Access := First;
+
    begin
       Self.On_Sensor (Sensor);
+
+      if Child = null then
+         return;
+      end if;
+
+      loop
+         Dispatch_Sensor (Child.all, Sensor);
+
+         Child := Views_Aggregation.Internals.Next_Sibling (Child.all);
+
+         exit when Child = First;
+      end loop;
    end Dispatch_Sensor;
 
    ----------
