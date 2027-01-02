@@ -1,5 +1,5 @@
 --
---  Copyright (C) 2026, Vadim Godunko <vgodunko@gmail.com>
+--  Copyright (C) 2026-2027, Vadim Godunko <vgodunko@gmail.com>
 --
 --  SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 --
@@ -92,7 +92,7 @@ private
    -- Views Aggregation Facet --
    -----------------------------
 
-   package Views_Aggregation_Facet is
+   package Views_Aggregation is
 
       type View_Aggregation is abstract limited
         new Views_Geometry_Facet.View_Geometry with private;
@@ -159,7 +159,7 @@ private
       --    (Shell : not null uTUI.Types.Shell_Access;
       --     View  : not null Widget_Access);
 
-   end Views_Aggregation_Facet;
+   end Views_Aggregation;
 
    ---------------------------
    -- Views Rendering Facet --
@@ -168,7 +168,7 @@ private
    package Views_Rendering_Facet is
 
       type View_Renderable is abstract limited
-        new Views_Aggregation_Facet.View_Aggregation
+        new Views_Aggregation.View_Aggregation
       with private;
 
       not overriding procedure Draw
@@ -187,7 +187,7 @@ private
    private
 
       type View_Renderable is abstract limited
-        new Views_Aggregation_Facet.View_Aggregation
+        new Views_Aggregation.View_Aggregation
       with null record;
 
    end Views_Rendering_Facet;

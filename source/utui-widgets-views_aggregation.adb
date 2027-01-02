@@ -1,11 +1,11 @@
 --
---  Copyright (C) 2026, Vadim Godunko <vgodunko@gmail.com>
+--  Copyright (C) 2026-2027, Vadim Godunko <vgodunko@gmail.com>
 --
 --  SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 --
 
 separate (uTUI.Widgets)
-package body Views_Aggregation_Facet is
+package body Views_Aggregation is
 
    ------------
    -- Attach --
@@ -68,7 +68,7 @@ package body Views_Aggregation_Facet is
 
       function Get_Shell
         (Self : View_Aggregation'Class) return uTUI.Types.Shell_Access
-      renames uTUI.Widgets.Views_Aggregation_Facet.Get_Shell;
+      renames uTUI.Widgets.Views_Aggregation.Get_Shell;
 
       ------------------
       -- Next_Sibling --
@@ -85,7 +85,7 @@ package body Views_Aggregation_Facet is
       procedure Set_Shell
         (Self  : in out View_Aggregation'Class;
          Shell : uTUI.Types.Shell_Access)
-      renames uTUI.Widgets.Views_Aggregation_Facet.Set_Shell;
+      renames uTUI.Widgets.Views_Aggregation.Set_Shell;
 
    end Internals;
 
@@ -100,4 +100,4 @@ package body Views_Aggregation_Facet is
       Self.Shell := Shell;
    end Set_Shell;
 
-end Views_Aggregation_Facet;
+end Views_Aggregation;

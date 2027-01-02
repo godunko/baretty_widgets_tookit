@@ -1,5 +1,5 @@
 --
---  Copyright (C) 2026, Vadim Godunko <vgodunko@gmail.com>
+--  Copyright (C) 2026-2027, Vadim Godunko <vgodunko@gmail.com>
 --
 --  SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 --
@@ -16,7 +16,7 @@ package body Views_Rendering_Facet is
       Canvas : in out uTUI.Canvases.Canvas'Class)
    is
       First : constant Widget_Access :=
-        Views_Aggregation_Facet.Internals.First_Child (Self);
+        Views_Aggregation.Internals.First_Child (Self);
       Child : Widget_Access := First;
 
    begin
@@ -35,7 +35,7 @@ package body Views_Rendering_Facet is
             Canvas.Leave (Saved);
          end;
 
-         Child := Views_Aggregation_Facet.Internals.Next_Sibling (Child.all);
+         Child := Views_Aggregation.Internals.Next_Sibling (Child.all);
 
          exit when Child = First;
       end loop;
@@ -75,7 +75,7 @@ package body Views_Rendering_Facet is
             --  associated with a shell.
 
             Shell :=
-              uTUI.Widgets.Views_Aggregation_Facet.Internals.Get_Shell
+              uTUI.Widgets.Views_Aggregation.Internals.Get_Shell
                 (Current.all);
 
             if Shell /= null then

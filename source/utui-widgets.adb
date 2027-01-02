@@ -1,5 +1,5 @@
 --
---  Copyright (C) 2026, Vadim Godunko <vgodunko@gmail.com>
+--  Copyright (C) 2026-2027, Vadim Godunko <vgodunko@gmail.com>
 --
 --  SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 --
@@ -122,7 +122,7 @@ package body uTUI.Widgets is
    -- Views_Aggregation_Facet --
    -----------------------------
 
-   package body Views_Aggregation_Facet is separate;
+   package body Views_Aggregation is separate;
 
    --------------------------
    -- Views_Geometry_Facet --

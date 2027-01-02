@@ -1,5 +1,5 @@
 --
---  Copyright (C) 2026, Vadim Godunko <vgodunko@gmail.com>
+--  Copyright (C) 2026-2027, Vadim Godunko <vgodunko@gmail.com>
 --
 --  SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 --
@@ -110,7 +110,7 @@ package body uTUI.Widgets.Shells is
      (Self : in out Shell'Class; Root : uTUI.Widgets.Widget_Access) is
    begin
       Self.Root := Root;
-      uTUI.Widgets.Views_Aggregation_Facet.Internals.Set_Shell
+      uTUI.Widgets.Views_Aggregation.Internals.Set_Shell
         (Root.all, Self'Unchecked_Access);
    end Set_Root;
 
