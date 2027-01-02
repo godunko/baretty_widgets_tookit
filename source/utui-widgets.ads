@@ -58,13 +58,14 @@ private
 
       package Internals is
 
+         function Get_Bounds
+           (View : View_Geometry'Class) return uTUI.Rectangles.Rectangle
+         with Inline_Always;
+
          procedure Set_Bounds
            (View   : in out View_Geometry'Class;
             Bounds : uTUI.Rectangles.Rectangle)
          with Inline_Always;
-
-         --  function Get_Bounds
-         --    (View : View_Geometry'Class) return uTUI.Rectangles.Rectangle;
 
          function Get_Displacement
            (View : View_Geometry'Class) return uTUI.Vectors.Vector

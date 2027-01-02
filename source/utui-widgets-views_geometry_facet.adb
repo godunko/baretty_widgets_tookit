@@ -43,6 +43,14 @@ package body Views_Geometry_Facet is
 
    package body Internals is
 
+      ----------------
+      -- Get_Bounds --
+      ----------------
+
+      function Get_Bounds
+        (View : View_Geometry'Class) return uTUI.Rectangles.Rectangle
+      is (View.Bounds);
+
       function Get_Displacement
         (View : View_Geometry'Class) return uTUI.Vectors.Vector
       renames Views_Geometry_Facet.Get_Displacement;
