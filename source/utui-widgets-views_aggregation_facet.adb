@@ -19,7 +19,41 @@ package body Views_Aggregation_Facet is
    --     Shell.Root := View;
    --  end Attach;
 
+   ---------------
+   -- Internals --
+   ---------------
+
    package body Internals is
+
+      ------------
+      -- Attach --
+      ------------
+
+      procedure Attach
+        (Container : not null uTUI.Types.Container_Access;
+         Child     : not null Widget_Access)
+      is
+         Container_View : View_Aggregation
+           renames View_Aggregation (Container.all);
+         Child_View     : View_Aggregation
+           renames View_Aggregation (Child.all);
+
+      begin
+         if Container_View.First = null then
+            Child_View.Previous  := Child;
+            Child_View.Next      := Child;
+            Container_View.First := Child;
+
+         else
+            Child_View.Previous :=
+              View_Aggregation (Container_View.First.all).Previous;
+            Child_View.Next     := Container_View.First;
+            View_Aggregation (Child_View.Previous.all).Next := Child;
+            View_Aggregation (Child_View.Next.all).Previous := Child;
+         end if;
+
+         Child_View.Parent := Container;
+      end Attach;
 
       ---------------
       -- Get_Shell --

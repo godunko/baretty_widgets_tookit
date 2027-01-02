@@ -87,9 +87,9 @@ private
 
    end Views_Geometry_Facet;
 
-   -------------------------
-   --  Aggregation Facet  --
-   -------------------------
+   -----------------------------
+   -- Views Aggregation Facet --
+   -----------------------------
 
    package Views_Aggregation_Facet is
 
@@ -109,6 +109,10 @@ private
            (Self  : in out View_Aggregation'Class;
             Shell : uTUI.Types.Shell_Access)
          with Inline_Always;
+
+         procedure Attach
+           (Container : not null uTUI.Types.Container_Access;
+            Child     : not null Widget_Access);
 
       end Internals;
 
