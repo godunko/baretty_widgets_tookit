@@ -161,9 +161,9 @@ private
 
    end Views_Aggregation_Facet;
 
-   ----------------------
-   -- Rendering Facet  --
-   ----------------------
+   ---------------------------
+   -- Views Rendering Facet --
+   ---------------------------
 
    package Views_Rendering_Facet is
 
@@ -179,6 +179,10 @@ private
         (Self : in out View_Renderable'Class;
          Area : uTUI.Rectangles.Rectangle);
       --  Invalidate the specified area of the view.
+
+      procedure Draw_Children
+        (Self   : in out View_Renderable'Class;
+         Canvas : in out uTUI.Canvases.Canvas'Class);
 
    private
 

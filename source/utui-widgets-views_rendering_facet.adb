@@ -7,6 +7,40 @@
 separate (uTUI.Widgets)
 package body Views_Rendering_Facet is
 
+   -------------------
+   -- Draw_Children --
+   -------------------
+
+   procedure Draw_Children
+     (Self   : in out View_Renderable'Class;
+      Canvas : in out uTUI.Canvases.Canvas'Class)
+   is
+      First : constant Widget_Access :=
+        Views_Aggregation_Facet.Internals.First_Child (Self);
+      Child : Widget_Access := First;
+
+   begin
+      if Child = null then
+         return;
+      end if;
+
+      loop
+         declare
+            Saved : uTUI.Canvases.Canvas_State;
+
+         begin
+            Canvas.Enter
+              (Views_Geometry_Facet.Internals.Get_Bounds (Child.all), Saved);
+            Child.Draw (Canvas);
+            Canvas.Leave (Saved);
+         end;
+
+         Child := Views_Aggregation_Facet.Internals.Next_Sibling (Child.all);
+
+         exit when Child = First;
+      end loop;
+   end Draw_Children;
+
    ----------------
    -- Invalidate --
    ----------------
